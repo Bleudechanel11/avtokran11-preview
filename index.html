@@ -169,6 +169,7 @@ h1{font-size:min(4.38vw,70px);font-weight:800;line-height:1.02;letter-spacing:-.
 .contacts p,.sheet p{color:var(--muted)}
 .summary{justify-content:space-between;border-top:1px solid var(--line);gap:16px;padding:17px 0;font-size:15px;line-height:1.35}
 .summary .phone{font-size:clamp(20px,1.8vw,28px)}
+.summary .mail{font-size:clamp(16px,1.45vw,22px);overflow-wrap:anywhere}
 .summary:first-of-type{margin-top:24px}
 .memo{border-top:1px solid var(--line);padding-top:20px;margin-top:3px}
 .memo h3{font-size:19px;margin-bottom:6px;letter-spacing:-.02em}
@@ -184,8 +185,8 @@ input::placeholder,textarea::placeholder{color:#69747c}
 .check{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400;line-height:1.45;cursor:pointer}
 .check input{flex:none;width:18px;height:18px;accent-color:var(--ink);margin:1px 0}
 .check label{display:inline;font:inherit;cursor:pointer}
-.check button,footer button,.legal a{text-decoration:underline;text-underline-offset:3px}
-.check button:hover,footer button:hover{color:var(--rust)}
+.check button,footer button,footer .legal-id a,.legal a{text-decoration:underline;text-underline-offset:3px}
+.check button:hover,footer button:hover,footer .legal-id a:hover,.legal a:hover{color:var(--rust)}
 output{font-size:14px;font-weight:600;background:#ffe5cb;padding:12px}
 output:empty{display:none}
 footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
@@ -363,6 +364,7 @@ dialog::backdrop{background:#0b0f14b8}
   .panel{padding:22px var(--pad);margin-inline:calc(-1 * var(--pad))}
   .contacts{padding-bottom:0}
   .summary .phone{font-size:23px}
+  .summary .mail{font-size:17px}
   .panel h3{font-size:26px}
   .customers{justify-content:start;gap:10px 20px;font-size:14px}
   .customers span:first-child{width:100%}
@@ -860,6 +862,7 @@ header.bar{
     <p>Работаем с 2013 года. Диспетчер подскажет, какая машина свободна и сколько времени займёт подача на объект.</p>
     <div class="summary"><span>Автокраны, спецтехника</span><a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a></div>
     <div class="summary"><span>Земляные работы</span><a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a></div>
+    <div class="summary"><span>Электронная почта</span><a class="phone mail" href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a></div>
     <div class="memo">
       <h3>Что назвать диспетчеру</h3>
       <p>Вес и габариты груза, расстояние от стоянки крана до места монтажа, адрес объекта и желаемую дату.</p>
@@ -890,7 +893,7 @@ header.bar{
   <div class="wrap end">
     <a href="#top" aria-label="В начало страницы"><img src="img/logo-nts.png" width="76" height="77" loading="lazy" alt="НордТрансСтрой"></a>
     <div class="legal-id"><b>ООО «НордТрансСтрой» (Автокран 11)</b>
-      ИНН 1101146209 &nbsp; ОГРН 1131101008477 &nbsp; © 2013–2026
+      ИНН 1101146209 &nbsp; ОГРН 1131101008477 &nbsp; <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a> &nbsp; © 2013–2026
       <p>Информация носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
     </div>
     <aside><button data-open="privacy">Политика обработки персональных данных</button>
@@ -955,7 +958,7 @@ header.bar{
   <div class="inside">
     <p>ООО «НордТрансСтрой» обрабатывает данные заявок на сайте avtokran11.ru для обратной связи, подбора техники и согласования условий работы в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
     <p>Данные заявки включают телефон, а также имя, организацию и описание задачи, если вы их указали. Данные не передаются третьим лицам в рекламных целях.</p>
-    <p>Чтобы уточнить или удалить данные, свяжитесь с диспетчером по телефону <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a> или <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a>.</p>
+    <p>Чтобы уточнить или удалить данные, напишите на <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a> или свяжитесь с диспетчером по телефону <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a> или <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a>.</p>
     <p>В этом макете поля проверяются на устройстве. Заявки не отправляются.</p>
   </div>
 </dialog>
@@ -967,7 +970,7 @@ header.bar{
   <div class="inside">
     <p>Я даю ООО «НордТрансСтрой» (ИНН 1101146209) согласие на обработку моего телефона и указанных мной сведений об имени, организации и заказе в соответствии с 152-ФЗ.</p>
     <p>Цель обработки данных — ответить на заявку, подобрать технику и согласовать условия работ. Согласие распространяется на сбор, запись, хранение, уточнение, использование и удаление этих данных.</p>
-    <p>Согласие действует до выполнения цели обработки или отзыва. Для отзыва можно обратиться по телефону <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a> или <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a>.</p>
+    <p>Согласие действует до выполнения цели обработки или отзыва. Для отзыва можно написать на <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a> или обратиться по телефону <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a> или <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a>.</p>
     <p>В этом макете данные не передаются.</p>
   </div>
 </dialog>
