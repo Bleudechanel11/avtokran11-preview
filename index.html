@@ -16,15 +16,21 @@
   --mono:600 12px/1.35 "JetBrains Mono",monospace;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:18px}
+html{scroll-padding-top:94px}
 body{margin:0;color:var(--ink);font:400 16px/1.5 "Golos Text",Arial,sans-serif}
 html:has(dialog[open]){overflow:hidden}
 body,h1,h2,h3,p,ul,dl,dd,figure{margin:0}
 a,button{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
-button,input,textarea{font:inherit;border:0;border-radius:0;background:none;color:inherit;padding:0}
+button,input{font:inherit;border:0;border-radius:0;background:none;color:inherit;padding:0}
 img,video{max-width:100%;display:block}
 svg{display:block;width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
-:focus-visible{outline:3px solid #1689dd;outline-offset:3px}
+:focus-visible{outline:2px solid #0064ab;outline-offset:3px}
+:is(.bar,.hero,.examples,#photo) :focus-visible{outline-color:#ffb070}
+:where(p,dd,li){text-wrap:pretty}
+h2,h3{text-wrap:balance}
+.quantity,.chassis,.measure{white-space:nowrap}
+a.phone{display:inline-flex;align-items:center;min-height:44px}
+button,a{-webkit-tap-highlight-color:#ff792933}
 [hidden]{display:none!important}
 ::selection{background:#ffcb98;color:#111}
 .wrap{width:min(calc(100% - 2 * var(--pad)),1440px);margin-inline:auto}
@@ -41,20 +47,36 @@ h3{font-size:clamp(21px,1.8vw,28px)}
 .black{background:var(--ink);color:white}
 .black:hover{background:#38434b}
 .phone{font-weight:700;letter-spacing:-.025em;white-space:nowrap;font-variant-numeric:tabular-nums}
-a.phone:hover,.top-links a:hover,.line-link:hover{color:var(--rust)}
-.bar,.brand,.top-links,.numbers,.actions,.place,.summary,.line-link,.end,.heading,.dialog-top{display:flex;align-items:center}
-.bar{min-height:82px;justify-content:space-between;gap:24px}
-.brand{gap:12px;font-size:25px;line-height:1;font-weight:800;letter-spacing:-.055em;white-space:nowrap}
+a.phone:hover,.line-link:hover{color:var(--rust)}
+.bar,.brand,.top-links,.numbers,.actions,.place,.summary,.line-link,.heading,.dialog-top{display:flex;align-items:center}
+/* Наклон плашки и стальной зоны совпадает с диагональю первого экрана. */
+.bar{
+  position:sticky;top:0;z-index:5;isolation:isolate;overflow:clip;
+  width:100%;padding-inline:max(var(--pad),50% - 720px);gap:12px;
+  min-height:82px;justify-content:space-between;color:white;background:#15191d
+}
+.brand{position:relative;align-self:stretch;gap:38px;font-size:25px;line-height:1;font-weight:800;letter-spacing:-.055em;white-space:nowrap}
+.bar .brand:before{
+  content:"";position:absolute;inset:0 auto 0 -50vw;pointer-events:none;
+  width:calc(50vw + 72px);background:white;transform:skewX(-14.65deg);z-index:-1
+}
 .brand img{width:54px;height:auto}
-.brand b{color:#df5500;font-weight:800}
-.brand small,.numbers small{display:block;font:400 12px/1.3 "Golos Text",sans-serif;letter-spacing:0;color:var(--muted)}
+.brand b{color:var(--signal);font-weight:800}
+.bar small{display:block;font:400 12px/1.3 "Golos Text",sans-serif;letter-spacing:0;color:#c8d0d6}
 .brand small{margin-top:5px}
-.top-links{gap:clamp(18px,2.1vw,36px);font:600 15px Onest,sans-serif}
-.numbers{gap:23px}
-.numbers a+a{padding-left:23px;border-left:1px solid var(--line)}
-.numbers .phone{font-size:18px;line-height:1.35}
+.bar a:not(.brand):is(:hover,:focus-visible){color:var(--signal)}
+.brand:is(:hover,:focus-visible) b{color:#ff9850}
+.top-links{margin-left:clamp(0px,20vw - 235px,100px);margin-right:auto;gap:1.55vw;white-space:nowrap;font:600 15px Onest,sans-serif}
+.top-links a{padding:14px 0}
+.top-links a:hover{text-decoration:underline;text-underline-offset:8px}
+.numbers{justify-content:space-evenly;gap:12px}
+.numbers a+a{border-left:1px solid #59616a;padding-left:1.6vw}
+.numbers .phone{flex-direction:column;justify-content:center;align-items:start;font-size:16px;line-height:1.35}
 .numbers small{margin-bottom:3px}
+.numbers small:before{content:"";display:inline-block;width:5px;height:10px;margin-right:8px;background:var(--signal);transform:skewX(-14.65deg)}
 .menu,.dock{display:none}
+.menu{min-height:44px;grid-auto-flow:column;place-items:center;gap:9px;color:var(--signal)}
+.menu:before{content:"Меню";color:white;font:600 14px Onest,sans-serif}
 
 /* Диагональ повторяет наклон выносной опоры. */
 .hero{position:relative;isolation:isolate;color:#fff;background:var(--coal)}
@@ -84,57 +106,64 @@ h1{font-size:min(4.38vw,70px);font-weight:800;line-height:1.02;letter-spacing:-.
 .pause.still .play{display:block}
 
 /* Быстрые переходы */
-.board{background:var(--paper);border-bottom:1px solid var(--line);padding:22px 0 32px}
+.board{background:var(--paper);padding:24px 0 36px}
 .quick,.terms,.jobs,.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .quick{gap:14px}
 .quick a{display:grid;grid-template-columns:1fr auto;align-items:start;gap:0 8px;padding:18px 22px 19px;
-  background:white;border:1px solid var(--line);border-radius:3px;box-shadow:0 3px 6px #17263506;transition:border-color .18s,box-shadow .18s}
-.quick a:hover{border-color:var(--signal);box-shadow:0 5px 16px #17263512}
+  background:white;border-radius:2px;transition:background .16s}
+.quick a:hover{background:#fff7ef}
 .quick .art{height:56px;width:86px;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#20272c}
 .quick .go{width:26px;height:26px;transition:color .18s,transform .18s}
 .quick a:hover .go{color:var(--rust);transform:translate(2px,-2px)}
 .quick strong,.quick span{grid-column:1/-1}
 .quick strong{font-size:clamp(18px,1.52vw,25px);letter-spacing:-.035em;margin:12px 0 3px;line-height:1.15}
 .quick span{color:var(--muted);font-size:14px}
-.terms{margin-top:30px}
-.terms div{padding:0 1.65vw}
-.terms div+div{border-left:1px solid #cad1d6}
-.terms div:first-child{padding-left:0}
-.terms div:last-child{padding-right:0}
+.terms{gap:14px;margin-top:32px}
 .terms dt{display:flex;align-items:center;gap:9px;font:700 17px/1.2 Onest,sans-serif;letter-spacing:-.02em}
 .terms svg{width:21px;height:21px;color:#c04c06}
-.terms dd{font-size:14px;margin-top:8px;color:#434e56;line-height:1.5}
+.terms dd{max-width:36ch;font-size:14px;margin-top:8px;color:#434e56;line-height:1.5}
 .terms b{color:var(--ink);font-weight:600}
 .section{padding-block:clamp(48px,5.25vw,88px)}
 .overline{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--muted)}
-.overline:before{content:"";display:inline-block;width:29px;height:13px;transform:skewX(-23deg);margin-left:3px;
-  background:repeating-linear-gradient(90deg,var(--signal) 0 6px,transparent 6px 10px)}
-.heading,.end,.dialog-top{justify-content:space-between;gap:20px}
+.overline:before{content:"";display:inline-block;width:24px;height:12px;transform:skewX(-14.65deg);margin-left:3px;
+  background:repeating-linear-gradient(90deg,var(--signal) 0 5px,transparent 5px 9px)}
+.heading,.dialog-top{justify-content:space-between;gap:20px}
 .heading{margin-bottom:32px;align-items:end}
 .heading p{max-width:425px;color:var(--muted);font-size:15px}
 .line-link{gap:10px;font-weight:600;font-size:15px;min-height:44px}
 .line-link svg{width:18px}
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:26px}
-.filters button{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;font:600 15px/1.3 Onest,sans-serif;border:1px solid #ccd3d7;border-radius:3px;text-align:left}
-.filters button:hover{border-color:var(--ink)}
-.filters button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
-.filters span{font:var(--mono);color:var(--muted)}
-.filters [aria-pressed=true] span{color:var(--signal)}
-.machine{border-top:1px solid var(--line);display:grid;align-items:center;gap:2vw;grid-template-columns:min(13vw,200px) 1.12fr 1.05fr min(16vw,224px);padding-block:18px}
-.machine:last-child{border-bottom:1px solid var(--line)}
+/* Каталог */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;
+  padding:10px 18px;font:600 15px/1.3 Onest,sans-serif;background:var(--paper);border-radius:2px;text-align:left}
+.filters button:hover{background:#dfe6ea}
+.filters button[aria-pressed=true]{background:var(--ink);color:white}
+.filters strong{font-weight:inherit}
+.filters strong::first-letter{text-transform:uppercase}
+.filters i{font-style:normal}
+.filters span{font:var(--mono);color:var(--muted);white-space:nowrap}
+.filters [aria-pressed=true] span{color:#ff9850}
+.machine{display:grid;align-items:center;gap:clamp(22px,2.4vw,40px);grid-template-columns:min(13.5vw,208px) 1.15fr 1fr min(16vw,224px);padding-block:22px}
+.machine:not([hidden])~.machine{border-top:1px solid #dfe4e7}
+.machine:not(:has(~ .machine:not([hidden]))){padding-bottom:0}
 .machine img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:2px}
-.machine>*,.contacts>*,.heading>*,.jobs>*,.check>span,.selection b{min-width:0}
-.machine img.cutout{object-fit:contain}
+.machine>*,.contacts>*,.heading>*,.jobs>*,.selection b{min-width:0}
+.studio{display:block;border-radius:2px;isolation:isolate;background:linear-gradient(160deg,#f3f6f8,#d8e0e5)}
+img.cutout{object-fit:contain;padding:4%;mix-blend-mode:multiply}
 .machine h3{font-size:clamp(20px,1.58vw,26px)}
 .machine p,.job p,.job li,.case p{font-size:15px;color:var(--muted)}
 .machine p{margin-top:8px;text-wrap:pretty}
-.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.4}
 .specs dt{color:var(--muted)}
 .specs dd{text-align:right;font-weight:600}
-.order{display:grid;gap:8px;justify-items:center}
+.order{display:grid;gap:2px;justify-items:center}
 .order .btn{width:100%;min-height:44px;font-size:15px;padding:10px 16px;justify-content:space-between}
 .order .phone{font-size:16px}
-.jobs{gap:20px}
+/* Услуги и объекты */
+.service-lines{display:grid;gap:0 20px;align-items:center;grid-template-columns:1fr auto;color:var(--muted);font-size:15px}
+.service-lines .phone{font-size:17px;color:var(--ink)}
+.service-lines .phone:hover{color:var(--rust)}
+.jobs{gap:24px}
 .services{background:var(--paper)}
 .job{display:flex;flex-direction:column;align-items:stretch}
 .job img{aspect-ratio:1.86;object-fit:cover;width:100%;border-radius:2px}
@@ -142,82 +171,145 @@ h1{font-size:min(4.38vw,70px);font-weight:800;line-height:1.02;letter-spacing:-.
 .job h3{font-size:clamp(21px,1.65vw,26px)}
 .job p{margin:13px 0 20px}
 .job b{font-weight:600;color:var(--ink)}
-.job .line-link{margin-top:auto;border-top:1px solid #bac4cb;justify-content:space-between;padding-top:10px}
+.job .line-link{margin-top:auto;justify-content:flex-start;gap:12px;text-align:left}
+.job .line-link:hover{text-decoration:underline;text-underline-offset:4px}
 .job .line-link svg{color:var(--rust)}
-.contracts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:44px;background:white;border-top:3px solid var(--ink)}
+.job .line-link:focus-visible{outline-offset:0}
+.contracts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;background:white;border-radius:2px}
 .contracts .job{padding:26px}
-.contracts .job+.job{border-left:1px solid var(--line)}
+.contracts .job+.job{border-left:1px solid #e3e8eb}
 .contracts .no{margin-top:0}
-.job ul{margin:-8px 0 20px;padding-left:20px}
+.job ul{margin:-8px 0 18px;padding-left:18px}
+.job li+li{margin-top:3px}
 .job li::marker{color:var(--rust)}
 .examples{background:var(--coal);color:white}
 .examples .overline,.examples .heading p,.case p{color:#c6cdd2}
-.cases{gap:18px}
+.cases{gap:24px}
+@supports (grid-template-rows:subgrid){
+  .case,.jobs:not(.contracts) .job{display:grid;grid-template-rows:subgrid;row-gap:0}
+  .case{grid-row:span 4}
+  .jobs:not(.contracts) .job{grid-row:span 5}
+}
 .case .no{color:var(--signal);text-transform:none}
-.case h3{font-size:21px;line-height:1.15}
+.case h3{font-size:clamp(20px,1.52vw,24px);line-height:1.15}
 .case p{margin-top:10px}
 .zoom{display:block;position:relative;width:100%}
-.zoom img{width:100%;aspect-ratio:1.6;object-fit:cover}
-.zoom svg{position:absolute;right:0;bottom:0;background:#191e23db;padding:8px;width:38px;height:38px}
-.zoom:hover svg{background:var(--signal);color:var(--ink)}
-.customers{display:flex;justify-content:space-between;align-items:center;gap:12px 22px;flex-wrap:wrap;font-size:15px;font-weight:500;
-  margin-top:42px;border-top:1px solid #485058;padding-top:26px}
-.customers span:first-child{color:#b4bdc4;font-size:14px}
+.zoom img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:2px}
+.zoom svg{position:absolute;right:10px;bottom:10px;background:#141a1ed9;padding:7px;width:32px;height:32px;border-radius:2px}
+.zoom:is(:hover,:focus-visible) svg{background:var(--signal);color:var(--ink)}
+.customers{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:12px 16px;
+  font-size:15px;font-weight:500;margin-top:36px;border-top:1px solid #394147;padding-top:24px}
+.customers span:first-child{color:#bac4cc;font-size:14px;grid-column:1/-1}
 
-.contacts{display:grid;grid-template-columns:1.04fr 1fr;gap:6vw}
-.contacts h2{margin-bottom:20px}
+/* Контакты и единая форма заявки */
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,80px)}
+.contacts h2{margin-bottom:16px;font-size:clamp(32px,3.15vw,50px)}
 .contacts p,.sheet p{color:var(--muted)}
-.summary{justify-content:space-between;border-top:1px solid var(--line);gap:16px;padding:17px 0;font-size:15px;line-height:1.35}
-.summary .phone{font-size:clamp(20px,1.8vw,28px)}
-.summary .mail{font-size:clamp(16px,1.45vw,22px);overflow-wrap:anywhere}
-.summary:first-of-type{margin-top:24px}
-.memo{border-top:1px solid var(--line);padding-top:20px;margin-top:3px}
+.channels{margin-block:20px 24px}
+.summary{justify-content:space-between;gap:16px;padding:8px 0;font-size:15px;line-height:1.35;color:var(--muted)}
+.summary+.summary{border-top:1px solid var(--line)}
+.summary .phone{font-size:clamp(20px,1.8vw,28px);color:var(--ink)}
+.summary .phone:hover{color:var(--rust)}
+.summary .mail{font-size:clamp(17px,1.45vw,22px)}
 .memo h3{font-size:19px;margin-bottom:6px;letter-spacing:-.02em}
 .memo p{font-size:15px;margin-bottom:18px}
-.panel{padding:clamp(24px,3vw,48px);background:var(--paper)}
-.panel h3{font-size:32px}
-.panel p{font-size:15px;margin-top:10px}
-form{display:grid;gap:16px;margin-top:22px}
-form label{display:grid;gap:6px;font-size:14px;font-weight:500;min-width:0}
-form input:not([type=checkbox]),textarea{width:100%;min-width:0;background:white;resize:vertical;border:1px solid #adb8c0;
-  border-radius:2px;padding:11px 13px;font-size:16px;font-weight:400}
-input::placeholder,textarea::placeholder{color:#69747c}
-.check{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400;line-height:1.45;cursor:pointer}
-.check input{flex:none;width:18px;height:18px;accent-color:var(--ink);margin:1px 0}
-.check label{display:inline;font:inherit;cursor:pointer}
-.check button,footer button,footer .legal-id a,.legal a{text-decoration:underline;text-underline-offset:3px}
-.check button:hover,footer button:hover,footer .legal-id a:hover,.legal a:hover{color:var(--rust)}
-output{font-size:14px;font-weight:600;background:#ffe5cb;padding:12px}
+.memo .line-link{width:fit-content}
+.memo .line-link svg{color:var(--rust)}
+.panel{display:flex;flex-direction:column;background:var(--paper);border-radius:2px;
+  padding:30px clamp(24px,2.7vw,42px) 20px}
+.panel h3{font-size:clamp(26px,2.2vw,34px)}
+.panel>p{font-size:15px;margin-top:10px;max-width:48ch;text-wrap:balance}
+form{container-type:inline-size;display:flex;flex-direction:column;gap:20px;min-width:0}
+.panel form{margin-top:24px;flex:1;justify-content:space-between}
+.pick-group{display:grid;gap:9px;min-width:0}
+.step-label{font:600 15px/1.3 Onest,sans-serif}
+.picks{display:grid;gap:8px}
+.picks-need{grid-template-columns:repeat(6,minmax(0,1fr))}
+.picks-need .pick{grid-column:span 2}
+.picks-need .pick:nth-child(n+4){grid-column:span 3}
+.picks-when{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pick{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:6px;
+  background:#fff;border-radius:2px;font:600 14px/1.25 Onest,sans-serif;color:var(--ink);
+  transition:background .14s,color .14s}
+.pick:hover{background:#dce4e9}
+.pick[aria-pressed=true]{background:var(--ink);color:#fff}
+.send-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.send-row .btn{min-height:50px;padding:12px 22px;gap:18px}
+form input[type=tel]{width:100%;min-width:0;min-height:50px;background:#fff;border:1px solid #788690;
+  border-radius:2px;padding:10px 14px;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+input::placeholder{color:#5d6871;opacity:1;font-weight:400}
+.check{font-size:14px;line-height:1.4;color:#424d55;margin-top:-8px}
+.check label{display:flex;text-wrap:balance;min-height:44px;gap:12px;align-items:center;cursor:pointer;width:fit-content}
+.check input{flex:none;width:20px;height:20px;accent-color:var(--ink);margin:0;cursor:pointer}
+.check-links{display:flex;align-items:center;gap:20px;margin-left:32px;font-size:13px}
+.check button,footer button,footer .legal-id a,.legal a,.selection button{min-height:44px;text-decoration:underline;
+  text-decoration-color:#8b969e;text-underline-offset:4px;text-align:left}
+.check button:hover,footer button:hover,footer .legal-id a:hover,.legal a:hover,.selection button:hover{color:var(--rust);text-decoration-color:currentColor}
+output{font-size:14px;line-height:1.45;background:#ffead8;color:#772900;padding:12px 14px;border-radius:2px;overflow-wrap:anywhere}
+output.ok{background:var(--coal);color:#fff}
 output:empty{display:none}
-footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.end{padding-block:26px}
-.legal-id{margin-right:auto}
-.legal-id b{display:block;color:var(--ink);margin-bottom:6px;font-size:15px}
-.end img{width:76px;height:auto}
-.end p{margin-top:4px}
-.end aside{display:grid;justify-items:start;gap:10px}
-dialog{box-sizing:border-box;max-width:100%;border:0;padding:0;max-height:96vh;max-height:96dvh;color:var(--ink);overscroll-behavior:contain}
+form input[type=tel]:focus{outline:2px solid #0064ab;outline-offset:-2px}
+form input[type=tel][aria-invalid=true]{outline:2px solid #a4350c;outline-offset:-2px}
+.check input[aria-invalid=true]{outline:2px solid #a4350c;outline-offset:1px}
+@container (max-width:410px){
+  .picks{gap:6px}
+  .picks-when{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pick{font-size:13px;min-height:44px;padding:5px 3px}
+  .send-row{gap:8px}
+  .send-row .btn{gap:10px;padding-inline:16px;font-size:15px}
+  .check{font-size:13px}
+  .check-links{gap:16px}
+}
+@container (max-width:335px){
+  .send-row .btn{gap:6px;padding-inline:11px}
+  .send-row .btn svg{width:17px}
+  form input[type=tel]{padding-inline:9px}
+  .check-links{margin-left:0;justify-content:space-between}
+}
+
+/* Реквизиты и диалоги */
+footer{background:#f6f8f9;font-size:14px;color:var(--muted)}
+.end{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;padding-block:32px}
+.legal-id b{display:block;color:var(--ink);margin-bottom:4px;font-size:16px}
+.legal-id a{display:inline-flex;align-items:center}
+.details{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px}
+.details span{white-space:nowrap}
+.end img{width:72px;height:auto;mix-blend-mode:multiply}
+.end p{font-size:13px}
+.end aside{display:grid;justify-items:start}
+dialog{max-width:100%;border:0;padding:0;max-height:96vh;max-height:96dvh;color:var(--ink);overscroll-behavior:contain}
 dialog::backdrop{background:#0b0f14b8}
-.sheet{width:480px;height:100%;max-height:100dvh;margin:0 0 0 auto}
-.dialog-top{position:sticky;top:0;background:white;z-index:1;border-bottom:1px solid var(--line);padding:14px 26px}
+.sheet{width:500px;height:100%;max-height:100dvh;margin:0 0 0 auto}
+.dialog-top{position:sticky;top:0;background:white;z-index:1;padding:16px 30px}
 .dialog-top h2{font-size:24px}
-.close,.menu{width:44px;height:44px;flex:none;place-items:center;background:var(--paper);border-radius:2px}
-.close{display:grid}
-.close:hover,.menu:hover{background:#dce1e4}
-.inside{padding:26px}
-.selection{display:flex;align-items:center;gap:14px;background:var(--paper);padding:12px}
-.selection img{width:98px;aspect-ratio:1.4;object-fit:cover}
-.selection b{line-height:1.2}
-.inside .phone{display:inline-block;margin-top:8px;font-size:18px}
-.inside .summary{display:grid;gap:0;margin:0}
-.sheet .inside>p{margin-top:20px;font-size:14px}
-.legal{width:560px}
+.dialog-top h2:focus{outline:none}
+.close{display:grid;width:44px;height:44px;flex:none;place-items:center;border-radius:2px}
+.close:hover{background:#dde4e8}
+.close:focus-visible{outline-offset:-3px}
+.inside{padding:10px 30px 28px}
+#lead-drawer,#lead-drawer .dialog-top{background:var(--paper)}
+#lead-drawer{scroll-padding-top:82px}
+#lead-drawer .inside{padding-top:14px}
+.selection{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-bottom:22px}
+.selection img[hidden]+b{grid-column:1/3}
+.selection img{width:84px;aspect-ratio:1.45;object-fit:cover;border-radius:2px}
+.selection .cutout{object-fit:contain;mix-blend-mode:multiply}
+.selection b{line-height:1.25;text-wrap:balance}
+.selection button{font-size:13px;color:var(--muted)}
+#dispatch{margin-top:20px;padding-top:18px;border-top:1px solid #cdd5da}
+#dispatch .summary{padding:0;gap:4px 12px;flex-wrap:wrap;font-size:14px}
+#dispatch .phone,.inside .summary .phone{font-size:21px}
+.legal{width:580px}
+.legal .inside{font-size:15px}
 .legal p+p{margin-top:14px}
-#navigation a{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-weight:600}
+.legal .legal-links{display:grid;justify-items:start;margin:6px 0 12px}
+.legal-links a{display:flex;align-items:center}
+#navigation a{padding:15px 0;display:flex;justify-content:space-between;font-weight:600}
+#navigation a+a{border-top:1px solid var(--line)}
 #photo{background:var(--coal);color:white;max-width:94vw}
-#photo img{max-height:78dvh;object-fit:contain}
-#photo .dialog-top{background:var(--coal);border:none;position:static}
-#photo .close{color:var(--ink)}
+#photo img{max-height:calc(94dvh - 100px);object-fit:contain;width:100%;margin:auto}
+#photo .dialog-top{background:var(--coal);padding:10px 18px}
+#photo .close:hover{background:#354049}
 #photo h2{font-size:19px}
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
@@ -232,27 +324,21 @@ dialog::backdrop{background:#0b0f14b8}
 }
 @media(max-width:1220px){
   :root{--pad:3.5vw}
-  .bar{gap:16px}
-  .brand{font-size:22px;gap:9px}
-  .brand img{width:47px}
-  .numbers,.top-links{gap:16px}
-  .numbers a+a{padding-left:16px}
-  .numbers .phone{font-size:16px}
-  .top-links{font-size:14px}
+  .jobs:not(.contracts),.cases{column-gap:18px}
+  .customers{font-size:14px;grid-template-columns:repeat(3,1fr)}
+  .end{gap:20px}
+  .end aside{font-size:13px}
   .quick a{padding:16px}
   .actions .btn{font-size:15px;gap:12px;padding:12px 16px}
   .lead{max-width:41vw}
   .figures{gap:1.3vw}
   .figures div+div{padding-left:1.3vw}
   .contracts .job{padding:22px}
-  .summary{display:grid;gap:4px}
+  .contacts{gap:36px}
+  .panel{padding-inline:24px}
 }
 @media(max-width:1050px){
   .bar{min-height:72px}
-  .top-links{display:none}
-  .menu{display:grid}
-  .numbers{margin-left:auto;gap:22px}
-  .numbers a+a{padding-left:22px}
   .hero::before{width:57%}
   .hero::after{width:calc(57% - 6px)}
   .stage{left:41%}
@@ -272,26 +358,37 @@ dialog::backdrop{background:#0b0f14b8}
   .quick span{font-size:13px}
   .quick strong{font-size:17px}
   .terms{grid-template-columns:1fr 1fr;gap:22px 30px}
-  .terms div,.terms div+div{padding:0;border-left:none}
-  .terms dd{margin-top:6px}
+  .terms dd{margin-top:6px;max-width:none}
   .filters button{gap:10px;padding:12px;font-size:14px}
   .machine{grid-template-columns:21% 1fr 25%;gap:12px 22px}
-  .machine img,.order{grid-row:1/3}
+  .machine>img,.machine>.studio,.order{grid-row:1/3}
   .order{grid-column:3}
   .specs{grid-column:2;gap:3px 6px}
   .machine p{font-size:14px;margin-top:5px}
   .jobs,.cases{grid-template-columns:1fr 1fr;gap:32px 24px}
   .contracts{display:block}
   .contracts .job+.job{border:0;border-top:1px solid var(--line)}
-  .contracts .job{display:grid;grid-template-columns:30% 1fr;column-gap:28px;align-content:start}
+  .contracts .job{display:grid;grid-template-columns:30% 1fr;grid-template-rows:auto auto 1fr;column-gap:28px;align-content:start}
   .contracts .no,.contracts h3,.contracts button{grid-column:1}
   .contracts h3{grid-row:2}
-  .contracts button{grid-row:3}
+  .contracts button{grid-row:3;align-self:end}
   .contracts p{grid-column:2;grid-row:1/4;margin:0}
   .contracts .job:has(ul) p{grid-row:1/3;margin-bottom:12px}
   .contracts ul{grid-column:2;grid-row:3;margin:0}
-  .contacts{gap:4vw}
-  .end{flex-wrap:wrap}
+  .contacts{grid-template-columns:minmax(0,1fr);gap:32px}
+  .channels{margin-bottom:20px}
+  .summary .phone{font-size:23px}
+  .summary .mail{font-size:20px}
+  .memo{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  .memo h3{grid-row:1}
+  .memo p{grid-row:2;margin-bottom:10px}
+  .panel{padding:28px 32px 18px}
+  .panel>p{max-width:none}
+  .end{grid-template-columns:auto 1fr}
+  .end aside{grid-column:2;display:flex;flex-wrap:wrap;gap:0 20px}
+  .end aside button{font-size:14px}
+  .service-lines{gap:0 12px;font-size:14px}
+  .service-lines .phone{font-size:16px}
 }
 @media(max-width:880px){
   .actions .btn{font-size:13px;padding:10px;gap:6px}
@@ -299,10 +396,9 @@ dialog::backdrop{background:#0b0f14b8}
   .quick a{padding:13px}
   .quick strong{font-size:16px}
   .quick span{font-size:12px}
-  .filters{display:grid;grid-template-columns:1fr 1fr}
+  .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .filters button{padding:11px 16px}
   .heading p{max-width:46%}
-  .figures span{font-size:10px}
   .machine{gap:10px 16px}
   .specs{font-size:13px}
   .pause{right:14px;bottom:14px}
@@ -312,9 +408,7 @@ dialog::backdrop{background:#0b0f14b8}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
   html{scroll-padding-bottom:84px}
   .bar{min-height:64px;gap:10px}
-  .brand{font-size:21px}
   .brand small{font-size:11px;margin-top:4px}
-  .brand img{width:43px}
   .numbers{display:none}
   .hero{display:flex;flex-direction:column}
   .hero::before,.hero::after,.actions{display:none}
@@ -329,9 +423,9 @@ dialog::backdrop{background:#0b0f14b8}
   .figures span{font-size:clamp(11px,3vw,13px);margin-top:3px}
   .stage{position:relative;inset:auto;order:2;height:min(54vw,295px);border-top:4px solid var(--signal)}
   .stage video{object-position:center}
-  .pause{right:var(--pad);bottom:12px;width:40px;height:40px}
+  .pause{right:var(--pad);bottom:12px}
   .dock{display:grid;position:fixed;inset:auto 0 0;z-index:3;grid-template-columns:.87fr 1.13fr;gap:8px;
-    background:white;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #12191f17}
+    background:white;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #12191f12}
   .dock .btn{padding:10px 6px;font-size:15px;gap:8px}
   .board{padding:14px 0 26px}
   .quick{grid-template-columns:1fr 1fr;gap:9px}
@@ -344,42 +438,74 @@ dialog::backdrop{background:#0b0f14b8}
   .terms dt{font-size:16px}
   .heading{display:block;margin-bottom:22px}
   .heading p{margin-top:10px;max-width:100%}
-  .filters{gap:6px;margin-bottom:18px}
-  .filters button{padding:10px;min-height:46px;gap:4px;font-size:13px}
+  .filters{gap:6px;margin-bottom:6px}
+  .filters button{padding:10px;gap:5px}
   .filters span{font-size:11px}
   .machine{grid-template-columns:30% 1fr;gap:14px;padding-block:20px}
-  .machine img{grid-row:1;aspect-ratio:1.08}
+  .machine>img,.machine>.studio{grid-row:1}
+  .machine img{aspect-ratio:1.18}
   .machine h3{font-size:19px}
   .machine p{font-size:13px;line-height:1.42}
   .specs,.order{grid-column:1/-1;font-size:14px}
   .order{grid-row:auto;grid-template-columns:1fr auto;align-items:center;gap:16px}
   .order .btn{padding-inline:13px;font-size:14px;gap:6px}
   .order .phone{font-size:15px}
-  .jobs,.cases{gap:24px 16px}
+  .jobs:not(.contracts),.cases{gap:32px 16px}
+  .service-lines{margin-top:18px;width:fit-content}
+  .service-lines .phone{font-size:15px}
   .contracts .job{padding:20px;display:flex}
+  .contracts button{align-self:stretch}
   .contracts .job:has(ul) p,.contracts p{margin:12px 0 16px}
   .contracts ul{margin:0 0 15px}
   .contracts{margin-top:28px}
-  .contacts{grid-template-columns:1fr;gap:30px}
-  .panel{padding:22px var(--pad);margin-inline:calc(-1 * var(--pad))}
-  .contacts{padding-bottom:0}
-  .summary .phone{font-size:23px}
-  .summary .mail{font-size:17px}
+  .contacts{padding-bottom:0;gap:26px}
+  .memo{display:block}
+  .memo p{margin-bottom:16px}
+  .panel{padding:30px var(--pad) 20px;margin-inline:calc(-1 * var(--pad));border-radius:0}
   .panel h3{font-size:26px}
-  .customers{justify-content:start;gap:10px 20px;font-size:14px}
-  .customers span:first-child{width:100%}
-  .end{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:start}
-  .end img{width:60px}
-  .end aside{grid-column:1/-1}
-  .dialog-top{padding:8px var(--pad)}
+  .panel form{margin-top:20px}
+  body:has(.panel input[type=tel]:focus) .dock{visibility:hidden}
+  .customers{grid-template-columns:1fr 1fr;gap:12px 16px;font-size:14px}
+  footer{background:white}
+  .end{grid-template-columns:auto 1fr;gap:16px;align-items:start;padding-block:24px}
+  .end img{width:52px}
+  .end aside{grid-column:1/-1;display:grid}
+  .end aside button{font-size:13px}
+  .details{gap:0 12px}
+  .dialog-top{padding:8px var(--pad);gap:12px}
   .dialog-top h2{font-size:21px}
-  .sheet{height:auto;max-height:95vh;max-height:95dvh;width:100%;margin:auto 0 0}
-  .inside{padding:18px var(--pad) calc(20px + env(safe-area-inset-bottom))}
-  .selection img{width:78px}
+  .sheet{height:fit-content;max-height:96vh;max-height:96dvh;width:100%;margin:auto 0 0}
+  .inside{padding:8px var(--pad) calc(18px + env(safe-area-inset-bottom))}
+  #lead-drawer{scroll-padding-top:66px}
+  #lead-drawer .inside{padding-top:6px}
+  .selection img{width:70px}
+  .selection{gap:10px;font-size:15px;margin-bottom:18px}
+  form{gap:16px}
+  .pick-group{gap:8px}
+  #dispatch{margin-top:12px;padding-top:14px}
+  #dispatch .summary{display:grid;gap:0}
+  .legal{max-width:calc(100% - 16px)}
+  .legal h2{font-size:19px}
+  #photo .dialog-top{padding:8px 12px}
+  #photo h2{font-size:17px}
   @keyframes arrive{from{transform:translateY(100%)}}
 }
 @media(max-width:550px){
-  .terms,.jobs,.cases{grid-template-columns:1fr}
+  .terms,.jobs,.cases{grid-template-columns:minmax(0,1fr)}
+  .case,.jobs:not(.contracts) .job{display:flex;flex-direction:column;grid-row:auto}
+  .summary{display:grid;justify-content:start;gap:0;padding:12px 0 6px}
+  .channels{margin:12px 0 22px}
+  .summary .mail{font-size:19px}
+  .service-lines{display:grid;grid-template-columns:1fr 1fr;width:100%;column-gap:12px;align-items:end}
+  .service-lines span{grid-row:1;font-size:clamp(12px,3.3vw,14px)}
+  .service-lines .phone{font-size:clamp(14px,4vw,18px)}
+  .filters i{display:none}
+  .customers{grid-template-columns:1fr max-content}
+  .legal-id{display:contents}
+  .legal-id b{align-self:center;margin:0}
+  .legal-id p,.details{grid-column:1/-1}
+  .details{justify-content:space-between}
+  .end{row-gap:10px}
   .terms dd{margin-left:30px}
   .job img,.zoom img{aspect-ratio:2}
   .job .no,.case .no{margin-top:14px}
@@ -392,9 +518,9 @@ dialog::backdrop{background:#0b0f14b8}
   .quick{gap:6px}
   .quick a{padding:10px 8px}
   .quick strong{font-size:14px}
-  .quick span{font-size:11px}
+  .quick span{font-size:12px}
   .dock .btn{font-size:14px}
-  .filters button{font-size:12px;padding:8px}
+  .filters button{font-size:13px;padding:8px}
   .machine{gap:12px}
   .machine h3{font-size:17px}
   .order{gap:10px}
@@ -404,35 +530,19 @@ dialog::backdrop{background:#0b0f14b8}
   .specs{font-size:13px}
   .contracts .job{padding:16px}
   .selection{font-size:14px}
+  .customers{font-size:13px;gap:12px 8px}
+  .service-lines span{max-width:15ch;line-height:1.35}
+  .selection img{width:58px}
+  .selection button{font-size:13px}
+  .details,.end aside button{font-size:13px}
 }
-/* Редизайн шапки от GPT-6.3-Astra: продолжение оранжевой диагонали Hero в липкую графитовую шапку */
-html{scroll-padding-top:94px}
-header.bar{
-  position:sticky;top:0;z-index:5;isolation:isolate;overflow:clip;
-  width:100%;padding-inline:max(var(--pad),50% - 720px);gap:12px;
-  color:white;background:#15191d;box-shadow:inset 0 -1px #ffffff26
+@media(max-height:700px){
+  #lead-drawer .dialog-top{padding-block:6px}
+  #lead-drawer form{gap:14px}
+  #lead-drawer .pick-group{gap:6px}
+  #lead-drawer .inside{padding-block:4px calc(10px + env(safe-area-inset-bottom))}
+  #dispatch{margin-top:8px;padding-top:10px}
 }
-.bar .brand{position:relative;align-self:stretch;gap:38px}
-.bar .brand:before{
-  content:"";position:absolute;inset:0 auto 0 -50vw;pointer-events:none;
-  width:calc(50vw + 72px);background:white;transform:skewX(-14.65deg);z-index:-1
-}
-.bar b,.bar a:not(.brand):hover,.bar a:not(.brand):focus-visible{color:var(--signal)}
-.bar .brand:hover b,.bar .brand:focus-visible b{color:#ff9850}
-.bar small{color:#c8d0d6}
-.bar .top-links{margin-left:clamp(0px,20vw - 235px,100px);margin-right:auto;gap:1.55vw;white-space:nowrap}
-.top-links a{padding:14px 0}
-.top-links a:hover{text-decoration:underline;text-underline-offset:9px}
-.bar .numbers{justify-content:space-evenly;gap:12px}
-.bar .numbers a+a{border-color:#59616a;padding-left:1.6vw}
-.numbers small:before{
-  content:"";display:inline-block;width:5px;height:10px;margin-right:8px;
-  background:var(--signal);transform:skewX(-15deg)
-}
-.bar .menu{
-  width:auto;grid-auto-flow:column;gap:9px;background:none;color:var(--signal)
-}
-.menu:before{content:"Меню";color:white;font:600 14px Onest,sans-serif}
 @media(min-width:1141px){
   .bar .numbers{flex:none;width:calc(44vw - var(--pad) - 30px)}
   .bar:after{
@@ -532,9 +642,9 @@ header.bar{
     </video>
   </div>
   <div class="wrap hero-body">
-    <p class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Сыктывкар и Республика Коми</p>
+    <p class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Сыктывкар и&nbsp;Республика Коми</p>
     <h1 id="headline">Аренда автокранов<br>и спецтехники</h1>
-    <p class="lead">Свой парк с 2013 года. Подаём краны 25–30&nbsp;т по&nbsp;Сыктывкару и&nbsp;Эжве в&nbsp;день звонка.</p>
+    <p class="lead">Свой парк с&nbsp;2013&nbsp;года. Подаём краны <span class="measure">25–30&nbsp;т</span> по&nbsp;Сыктывкару и&nbsp;Эжве в&nbsp;день звонка.</p>
     <div class="figures">
       <div><b>25–200 т</b><span>Грузоподъёмность</span></div>
       <div><b>21–95 м</b><span>Длина стрелы</span></div>
@@ -563,13 +673,13 @@ header.bar{
   </nav>
   <dl class="terms">
     <div><dt><svg><use href="#clock"/></svg>Минимальный заказ</dt>
-      <dd>Вся техника сдаётся <b>посменно — от 1 смены (8 ч)</b>, почасовой аренды нет. Для крупных объектов и вахты работаем по договору.</dd></div>
+      <dd>Вся техника сдаётся <b>посменно — от&nbsp;1&nbsp;смены (8&nbsp;ч)</b>, почасовой аренды нет. Для&nbsp;крупных объектов и&nbsp;вахты работаем по&nbsp;договору.</dd></div>
     <div><dt><svg><use href="#truck"/></svg>Подача техники</dt>
-      <dd>Краны 25–30 т подаём <b>в день звонка</b> по Сыктывкару и Эжве. Для 50–200 т заранее согласуем маршрут и разрешение на КТГ.</dd></div>
-    <div><dt><svg><use href="#docs"/></svg>Оплата и документы</dt>
-      <dd>Работаем по договору, по безналичному расчёту <b>с НДС и без НДС</b>. Закрывающие документы в ЭДО. ЧТО и ПТО по ФНП № 461.</dd></div>
-    <div><dt><svg><use href="#pin"/></svg>Выезд по всей Коми</dt>
-      <dd>Сыктывкар, Эжва, Выльгорт, Ухта, Сосногорск, Усинск и Печора. Для доставки техники есть <b>собственный низкорамный трал</b>.</dd></div>
+      <dd>Краны <span class="measure">25–30&nbsp;т</span> подаём <b>в&nbsp;день звонка</b> по&nbsp;Сыктывкару и&nbsp;Эжве. Для&nbsp;<span class="measure">50–200&nbsp;т</span> заранее согласуем маршрут и&nbsp;разрешение на&nbsp;КТГ.</dd></div>
+    <div><dt><svg><use href="#docs"/></svg>Оплата и&nbsp;документы</dt>
+      <dd>Работаем по&nbsp;договору, по&nbsp;безналичному расчёту <b>с&nbsp;НДС и&nbsp;без&nbsp;НДС</b>. Закрывающие документы в&nbsp;ЭДО. ЧТО и&nbsp;ПТО по&nbsp;ФНП №&nbsp;461.</dd></div>
+    <div><dt><svg><use href="#pin"/></svg>Выезд по&nbsp;всей Коми</dt>
+      <dd>Сыктывкар, Эжва, Выльгорт, Ухта, Сосногорск, Усинск и&nbsp;Печора. Для&nbsp;доставки техники есть <b>собственный низкорамный трал</b>.</dd></div>
   </dl>
  </div>
 </div>
@@ -577,23 +687,23 @@ header.bar{
 <section id="fleet" class="wrap section" aria-labelledby="fleet-title">
   <div class="heading">
     <div><div class="overline">11 позиций</div><h2 id="fleet-title">Парк техники</h2></div>
-    <p>Для подбора крана сообщите диспетчеру вес груза и расстояние от места стоянки до точки монтажа.</p>
+    <p>Для&nbsp;подбора крана сообщите диспетчеру вес груза и&nbsp;расстояние от&nbsp;места стоянки до&nbsp;точки монтажа.</p>
   </div>
   <div class="filters" role="group" aria-label="Фильтр по виду техники">
     <button data-filter="all" aria-pressed="true">Вся техника <span>11</span></button>
-    <button data-filter="crane" aria-pressed="false">Автокраны 25–200 т <span>09</span></button>
-    <button data-filter="dig" aria-pressed="false">Гусеничные экскаваторы <span>3 ед.</span></button>
-    <button data-filter="load" aria-pressed="false">Фронтальный погрузчик <span>01</span></button>
+    <button data-filter="crane" aria-pressed="false"><strong>Автокраны<i> 25–200&nbsp;т</i></strong> <span>09</span></button>
+    <button data-filter="dig" aria-pressed="false"><strong><i>Гусеничные </i>экскаваторы</strong> <span>3&nbsp;ед.</span></button>
+    <button data-filter="load" aria-pressed="false"><strong><i>Фронтальный </i>погрузчик</strong> <span>01</span></button>
   </div>
   <div id="machines">
     <article class="machine" data-cat="crane">
       <img src="img/real/crane-ural-25t.jpg" alt="Урал Челябинец 25 т" loading="lazy">
-      <div><h3>Урал Челябинец 25 т</h3><p>Разгрузка и монтаж срубов и плит за городом, на бездорожье и мягком грунте.</p></div>
+      <div><h3>Урал Челябинец 25&nbsp;т</h3><p>Разгрузка и&nbsp;монтаж срубов и&nbsp;плит за&nbsp;городом, на&nbsp;бездорожье и&nbsp;мягком грунте.</p></div>
       <dl class="specs">
-        <dt>Грузоподъёмность</dt><dd>25 т</dd>
-        <dt>Стрела</dt><dd>21 м</dd>
+        <dt>Грузоподъёмность</dt><dd>25&nbsp;т</dd>
+        <dt>Стрела</dt><dd>21&nbsp;м</dd>
         <dt>Шасси</dt><dd>Урал 6×6, вездеход</dd>
-        <dt>Мин. заказ</dt><dd>от 1 смены</dd>
+        <dt>Мин. заказ</dt><dd>от&nbsp;1&nbsp;смены</dd>
       </dl>
       <div class="order">
         <button class="btn black" data-order aria-label="Заказать Урал Челябинец 25 т">Заказать <svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -602,12 +712,12 @@ header.bar{
     </article>
     <article class="machine" data-cat="crane">
       <img src="img/real/crane-galichanin-25t.jpg" alt="Автокран Галичанин 25 т" loading="lazy">
-      <div><h3>Автокран Галичанин 25 т</h3><p>Полноприводный кран для строительства коттеджей, работы на промплощадках и базах.</p></div>
+      <div><h3>Автокран Галичанин 25&nbsp;т</h3><p>Полноприводный кран для&nbsp;строительства коттеджей, работы на&nbsp;промплощадках и&nbsp;базах.</p></div>
       <dl class="specs">
-        <dt>Грузоподъёмность</dt><dd>25 т</dd>
-        <dt>Стрела</dt><dd>27 м</dd>
+        <dt>Грузоподъёмность</dt><dd>25&nbsp;т</dd>
+        <dt>Стрела</dt><dd>27&nbsp;м</dd>
         <dt>Шасси</dt><dd>КАМАЗ 6×6</dd>
-        <dt>Мин. заказ</dt><dd>от 1 смены</dd>
+        <dt>Мин. заказ</dt><dd>от&nbsp;1&nbsp;смены</dd>
       </dl>
       <div class="order">
         <button class="btn black" data-order aria-label="Заказать Автокран Галичанин 25 т">Заказать <svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -616,12 +726,12 @@ header.bar{
     </article>
     <article class="machine" data-cat="crane">
       <img src="img/real/crane-ivanovets-brand.jpg" alt="Автокран Ивановец 25 т" loading="lazy">
-      <div><h3>Автокран Ивановец 25 т</h3><p>Маневренный городской кран для плотной застройки и подачи материалов на кровлю.</p></div>
+      <div><h3>Автокран Ивановец 25&nbsp;т</h3><p>Маневренный городской кран для&nbsp;плотной застройки и&nbsp;подачи материалов на&nbsp;кровлю.</p></div>
       <dl class="specs">
-        <dt>Грузоподъёмность</dt><dd>25 т</dd>
-        <dt>Стрела</dt><dd>31 м</dd>
+        <dt>Грузоподъёмность</dt><dd>25&nbsp;т</dd>
+        <dt>Стрела</dt><dd>31&nbsp;м</dd>
         <dt>Шасси</dt><dd>МАЗ АК-25</dd>
-        <dt>Мин. заказ</dt><dd>от 1 смены</dd>
+        <dt>Мин. заказ</dt><dd>от&nbsp;1&nbsp;смены</dd>
       </dl>
       <div class="order">
         <button class="btn black" data-order aria-label="Заказать Автокран Ивановец 25 т">Заказать <svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -630,12 +740,12 @@ header.bar{
     </article>
     <article class="machine" data-cat="crane">
       <img src="img/real/crane-zoomlion-30t.jpg" alt="Zoomlion ZTC300V (30 т)" loading="lazy">
-      <div><h3>Zoomlion ZTC300V (30 т)</h3><p>Плавное управление для точного монтажа конструкций на высоте.</p></div>
+      <div><h3>Zoomlion ZTC300V (30&nbsp;т)</h3><p>Плавное управление для&nbsp;точного монтажа конструкций на&nbsp;высоте.</p></div>
       <dl class="specs">
-        <dt>Грузоподъёмность</dt><dd>30 т</dd>
-        <dt>Стрела + гусёк</dt><dd>42 м + 8 м</dd>
-        <dt>Шасси</dt><dd>Zoomlion, 3 оси</dd>
-        <dt>Мин. заказ</dt><dd>от 1 смены</dd>
+        <dt>Грузоподъёмность</dt><dd>30&nbsp;т</dd>
+        <dt>Стрела + гусёк</dt><dd>42&nbsp;м + 8&nbsp;м</dd>
+        <dt>Шасси</dt><dd>Zoomlion, 3&nbsp;оси</dd>
+        <dt>Мин. заказ</dt><dd>от&nbsp;1&nbsp;смены</dd>
       </dl>
       <div class="order">
         <button class="btn black" data-order aria-label="Заказать Zoomlion ZTC300V (30 т)">Заказать <svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -643,13 +753,13 @@ header.bar{
       </div>
     </article>
     <article class="machine" data-cat="crane">
-      <img class="cutout" src="img/crane-ivanovets-50t.jpg" alt="Автокран Ивановец 50 т" loading="lazy">
-      <div><h3>Автокран Ивановец 50 т</h3><p>Подъём железобетонных балок, станков, ёмкостей и металлоконструкций на производстве.</p></div>
+      <span class="studio"><img class="cutout" src="img/crane-ivanovets-50t.jpg" alt="Автокран Ивановец 50 т" loading="lazy"></span>
+      <div><h3>Автокран Ивановец 50&nbsp;т</h3><p>Подъём железобетонных балок, станков, ёмкостей и&nbsp;металлоконструкций на&nbsp;производстве.</p></div>
       <dl class="specs">
-        <dt>Грузоподъёмность</dt><dd>50 т</dd>
-        <dt>Стрела</dt><dd>34 м</dd>
+        <dt>Грузоподъёмность</dt><dd>50&nbsp;т</dd>
+        <dt>Стрела</dt><dd>34&nbsp;м</dd>
         <dt>Шасси</dt><dd>МЗКТ</dd>
-        <dt>Мин. заказ</dt><dd>от 1 смены</dd>
+        <dt>Мин. заказ</dt><dd>от&nbsp;1&nbsp;смены</dd>
       </dl>
       <div class="order">
         <button class="btn black" data-order aria-label="Заказать Автокран Ивановец 50 т">Заказать <svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -658,12 +768,12 @@ header.bar{
     </article>
     <article class="machine" data-cat="crane">
       <img src="img/real/crane-zoomlion-55t.jpg" alt="Zoomlion QY55V (55 т)" loading="lazy">
-      <div><h3>Zoomlion QY55V (55 т)</h3><p>Монтаж конструкций, инженерных систем и дымоходов на уровне 12–16 этажей. С гуськом до 59 м.</p></div>
+      <div><h3>Zoomlion QY55V (55&nbsp;т)</h3><p>Монтаж конструкций, инженерных систем и&nbsp;дымоходов на&nbsp;уровне <span class="measure">12–16&nbsp;этажей</span>. С&nbsp;гуськом до&nbsp;59&nbsp;м.</p></div>
       <dl class="specs">
-        <dt>Грузоподъёмность</dt><dd>55 т</dd>
-        <dt>Стрела + гусёк</dt><dd>43 м + 16 м</dd>
-        <dt>Шасси</dt><dd>Zoomlion, 4 оси</dd>
-        <dt>Мин. заказ</dt><dd>от 1 смены</dd>
+        <dt>Грузоподъёмность</dt><dd>55&nbsp;т</dd>
+        <dt>Стрела + гусёк</dt><dd>43&nbsp;м + 16&nbsp;м</dd>
+        <dt>Шасси</dt><dd>Zoomlion, 4&nbsp;оси</dd>
+        <dt>Мин. заказ</dt><dd>от&nbsp;1&nbsp;смены</dd>
       </dl>
       <div class="order">
         <button class="btn black" data-order aria-label="Заказать Zoomlion QY55V (55 т)">Заказать <svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -672,12 +782,12 @@ header.bar{
     </article>
     <article class="machine" data-cat="crane">
       <img src="img/crane-liebherr-90t.jpg" alt="Liebherr LTM 1090" loading="lazy">
-      <div><h3>Liebherr LTM 1090</h3><p>Промышленный монтаж на крупных стройках и объектах энергетики по всей Коми.</p></div>
+      <div><h3>Liebherr LTM 1090</h3><p>Промышленный монтаж на&nbsp;крупных стройках и&nbsp;объектах энергетики по&nbsp;всей Коми.</p></div>
       <dl class="specs">
-        <dt>Грузоподъёмность</dt><dd>90 т</dd>
-        <dt>Стрела</dt><dd>44 м</dd>
+        <dt>Грузоподъёмность</dt><dd>90&nbsp;т</dd>
+        <dt>Стрела</dt><dd>44&nbsp;м</dd>
         <dt>Производитель</dt><dd>Liebherr</dd>
-        <dt>Условия</dt><dd>по договору</dd>
+        <dt>Условия</dt><dd>по&nbsp;договору</dd>
       </dl>
       <div class="order">
         <button class="btn black" data-order aria-label="Заказать Liebherr LTM 1090">Запросить <svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -686,12 +796,12 @@ header.bar{
     </article>
     <article class="machine" data-cat="crane">
       <img src="img/crane-liebherr-160t.jpg" alt="Liebherr LTM 1160-5.1" loading="lazy">
-      <div><h3>Liebherr LTM 1160-5.1</h3><p>Сборка башенных кранов, высотный монтаж на ТЭЦ и в промышленных цехах.</p></div>
+      <div><h3>Liebherr LTM 1160-5.1</h3><p>Сборка башенных кранов, высотный монтаж на&nbsp;ТЭЦ и&nbsp;в&nbsp;промышленных цехах.</p></div>
       <dl class="specs">
-        <dt>Грузоподъёмность</dt><dd>160 т</dd>
-        <dt>Стрела</dt><dd>95 м с гуськом</dd>
+        <dt>Грузоподъёмность</dt><dd>160&nbsp;т</dd>
+        <dt>Стрела</dt><dd>95&nbsp;м с&nbsp;гуськом</dd>
         <dt>Производитель</dt><dd>Liebherr</dd>
-        <dt>Условия</dt><dd>по договору</dd>
+        <dt>Условия</dt><dd>по&nbsp;договору</dd>
       </dl>
       <div class="order">
         <button class="btn black" data-order aria-label="Заказать Liebherr LTM 1160-5.1">Запросить <svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -700,12 +810,12 @@ header.bar{
     </article>
     <article class="machine" data-cat="crane">
       <img src="img/crane-liebherr-200t.jpg" alt="Liebherr LTM 1200-5.1" loading="lazy">
-      <div><h3>Liebherr LTM 1200-5.1</h3><p>Подъём тяжёлого оборудования, мостовых пролётов и строительных модулей по всей республике.</p></div>
+      <div><h3>Liebherr LTM 1200-5.1</h3><p>Подъём тяжёлого оборудования, мостовых пролётов и&nbsp;строительных модулей по&nbsp;всей республике.</p></div>
       <dl class="specs">
-        <dt>Грузоподъёмность</dt><dd>200 т</dd>
-        <dt>Стрела</dt><dd>62 м</dd>
+        <dt>Грузоподъёмность</dt><dd>200&nbsp;т</dd>
+        <dt>Стрела</dt><dd>62&nbsp;м</dd>
         <dt>Производитель</dt><dd>Liebherr</dd>
-        <dt>Условия</dt><dd>по договору</dd>
+        <dt>Условия</dt><dd>по&nbsp;договору</dd>
       </dl>
       <div class="order">
         <button class="btn black" data-order aria-label="Заказать Liebherr LTM 1200-5.1">Запросить <svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -714,12 +824,12 @@ header.bar{
     </article>
     <article class="machine" data-cat="dig">
       <img src="img/real/excavator-doosan-225.jpg" alt="Doosan DX 225LCA" loading="lazy">
-      <div><h3>Doosan DX 225LCA (3 ед.)</h3><p>3 гусеничных экскаватора в парке — для котлованов, траншей до 6,6 м и погрузки самосвалов. Привезём своим тралом.</p></div>
+      <div><h3>Doosan DX 225LCA <span class="quantity">(3 ед.)</span></h3><p>3&nbsp;гусеничных экскаватора в&nbsp;парке — для&nbsp;котлованов, траншей до&nbsp;6,6&nbsp;м и&nbsp;погрузки самосвалов. Привезём своим тралом.</p></div>
       <dl class="specs">
-        <dt>В парке</dt><dd>3 машины</dd>
-        <dt>Ковш</dt><dd>1,05 м³</dd>
-        <dt>Глубина копания</dt><dd>6 620 мм</dd>
-        <dt>Мин. заказ</dt><dd>от 1 смены</dd>
+        <dt>В&nbsp;парке</dt><dd>3&nbsp;машины</dd>
+        <dt>Ковш</dt><dd>1,05&nbsp;м³</dd>
+        <dt>Глубина копания</dt><dd>6&nbsp;620&nbsp;мм</dd>
+        <dt>Мин. заказ</dt><dd>от&nbsp;1&nbsp;смены</dd>
       </dl>
       <div class="order">
         <button class="btn black" data-order aria-label="Заказать Doosan DX 225LCA">Заказать <svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -728,12 +838,12 @@ header.bar{
     </article>
     <article class="machine" data-cat="load">
       <img src="img/real/loader-liugong-835h.jpg" alt="LiuGong CLG 835H" loading="lazy">
-      <div><h3>LiuGong CLG 835H</h3><p>Фронтальный погрузчик для сыпучих материалов, планировки площадок и уборки снега на базах и во дворах.</p></div>
+      <div><h3>LiuGong CLG 835H</h3><p>Фронтальный погрузчик для&nbsp;сыпучих материалов, планировки площадок и&nbsp;уборки снега на&nbsp;базах и&nbsp;во&nbsp;дворах.</p></div>
       <dl class="specs">
-        <dt>Ковш</dt><dd>1,8 м³</dd>
-        <dt>Грузоподъёмность</dt><dd>3 т</dd>
+        <dt>Ковш</dt><dd>1,8&nbsp;м³</dd>
+        <dt>Грузоподъёмность</dt><dd>3&nbsp;т</dd>
         <dt>Тип</dt><dd>Фронтальный</dd>
-        <dt>Мин. заказ</dt><dd>от 1 смены</dd>
+        <dt>Мин. заказ</dt><dd>от&nbsp;1&nbsp;смены</dd>
       </dl>
       <div class="order">
         <button class="btn black" data-order aria-label="Заказать LiuGong CLG 835H">Заказать <svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -746,36 +856,39 @@ header.bar{
 <section id="services" class="services section">
  <div class="wrap">
   <div class="heading">
-    <div><div class="overline">7 направлений</div><h2>Услуги и подряд</h2></div>
-    <p>Автокраны, спецтехника &nbsp; <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a><br>Земляные работы &nbsp; <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a></p>
+    <div><div class="overline">7 направлений</div><h2>Услуги и&nbsp;подряд</h2></div>
+    <div class="service-lines">
+      <span>Автокраны, спецтехника</span><a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a>
+      <span>Земляные работы</span><a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a>
+    </div>
   </div>
   <div class="jobs">
     <article class="job">
       <img src="img/juicy/crane-25t.jpg" alt="Автокраны 25–200 тонн" loading="lazy">
       <div class="no">01 / Аренда</div>
-      <h3>Автокраны 25–200 тонн</h3>
-      <p>Городские МАЗ, вездеходы Урал и КАМАЗ, Ивановец, Zoomlion и Liebherr. Стрелы <b>21–95 м</b>, шасси 6×4, 6×6 и 8×8. Техника сдаётся посменно (от 1 смены), для длительных работ доступна вахта. Подберём вылет стрелы под ваш груз.</p>
+      <h3>Автокраны <span class="measure">25–200&nbsp;тонн</span></h3>
+      <p>Городские МАЗ, вездеходы Урал и&nbsp;КАМАЗ, Ивановец, Zoomlion и&nbsp;Liebherr. Стрелы <b><span class="measure">21–95&nbsp;м</span></b>, <span class="chassis">шасси 6×4, 6×6 и 8×8</span>. Техника сдаётся посменно (от&nbsp;1&nbsp;смены), для&nbsp;длительных работ доступна вахта. Подберём вылет стрелы под ваш груз.</p>
       <button class="line-link" data-order data-line="fleet">Заказать кран <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </article>
     <article class="job">
       <img src="img/juicy/excavator.jpg" alt="Гусеничные экскаваторы Doosan DX 225LCA" loading="lazy">
       <div class="no">02 / Землеройная техника</div>
       <h3>Гусеничные экскаваторы Doosan DX 225LCA</h3>
-      <p><b>3 машины в парке</b> — полноповоротные экскаваторы для тяжёлых и слабых грунтов. Ковш <b>1,05 м³</b>, глубина 6 620 мм, высота 9 750 мм. Разработка траншей, откосов, котлованов и погрузка грунта. От одной смены с машинистом. Доставка своим тралом, топливо включено по договору.</p>
+      <p><b>3 машины в парке</b> — полноповоротные экскаваторы для&nbsp;тяжёлых и&nbsp;слабых грунтов. Ковш <b>1,05&nbsp;м³</b>, глубина 6&nbsp;620&nbsp;мм, высота 9&nbsp;750&nbsp;мм. Разработка траншей, откосов, котлованов и&nbsp;погрузка грунта. От&nbsp;одной смены с&nbsp;машинистом. Доставка своим тралом, топливо включено по&nbsp;договору.</p>
       <button class="line-link" data-order data-line="fleet">Заказать экскаватор <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </article>
     <article class="job">
       <img src="img/juicy/loader.jpg" alt="Фронтальный погрузчик LiuGong CLG 835H" loading="lazy">
       <div class="no">03 / Погрузка</div>
       <h3>Фронтальный погрузчик LiuGong CLG 835H</h3>
-      <p>Ковш <b>1,8 м³</b>, грузоподъёмность <b>3 т</b>, посменная аренда — от одной смены. Грузим песок, щебень и грунт в самосвалы, выравниваем территории складов, баз и строек. Зимой сдвигаем и грузим снег во дворах и на коммерческих объектах.</p>
+      <p>Ковш <b>1,8&nbsp;м³</b>, грузоподъёмность <b>3&nbsp;т</b>, посменная аренда — от&nbsp;одной смены. Грузим песок, щебень и&nbsp;грунт в&nbsp;самосвалы, выравниваем территории складов, баз и&nbsp;строек. Зимой сдвигаем и&nbsp;грузим снег во&nbsp;дворах и&nbsp;на&nbsp;коммерческих объектах.</p>
       <button class="line-link" data-order data-line="fleet">Заказать погрузчик <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </article>
     <article class="job">
       <img src="img/preview-bulldozer.jpg" alt="Бульдозеры и другая спецтехника" loading="lazy">
       <div class="no">04 / Раздел наполняется</div>
-      <h3>Бульдозеры и другая спецтехника</h3>
-      <p>Планировка участков, перемещение грунта и подготовка строительных площадок. Аренда <b>на смену или на весь объект</b>. Доставляем тралом по Коми. Модели и фотографии парка уточняем. Наличие на нужные даты и условия подскажет диспетчер.</p>
+      <h3>Бульдозеры и&nbsp;другая спецтехника</h3>
+      <p>Планировка участков, перемещение грунта и&nbsp;подготовка строительных площадок. Аренда <b>на&nbsp;смену или на&nbsp;весь объект</b>. Доставляем тралом по&nbsp;Коми. Модели и&nbsp;фотографии парка уточняем. Наличие на&nbsp;нужные даты и&nbsp;условия подскажет диспетчер.</p>
       <button class="line-link" data-order data-line="fleet">Уточнить наличие <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </article>
   </div>
@@ -783,21 +896,21 @@ header.bar{
     <article class="job">
       <div class="no">05 / Поставка</div>
       <h3>Сыпучие материалы</h3>
-      <p>Доставляем по Сыктывкару и Республике Коми. Условия зависят от объёма заказа.</p>
+      <p>Доставляем по&nbsp;Сыктывкару и&nbsp;Республике Коми. Условия зависят от&nbsp;объёма заказа.</p>
       <ul><li>Гранитный щебень</li><li>Доломитовый щебень</li><li>Карьерный песок</li><li>Речной песок</li><li>Грунт</li></ul>
       <button class="line-link" data-order data-line="earth">Запросить поставку <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </article>
     <article class="job">
       <div class="no">06 / Работы под ключ</div>
-      <h3>Демонтаж зданий и фундаментов</h3>
-      <p>Ручной, механизированный или комбинированный снос. Сохраним материалы или утилизируем их. <b>Для коммерческого предложения подготовьте</b></p>
+      <h3>Демонтаж зданий и&nbsp;фундаментов</h3>
+      <p>Ручной, механизированный или комбинированный снос. Сохраним материалы или утилизируем их. <b>Для&nbsp;коммерческого предложения подготовьте</b></p>
       <ul><li>Техпаспорт существующего здания</li><li>Генеральный план застройки</li><li>Сводный план инженерных сетей</li><li>Фотографии объекта</li></ul>
       <button class="line-link" data-order data-line="earth">Обсудить демонтаж <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </article>
     <article class="job">
       <div class="no">07 / Земляные работы</div>
-      <h3>Котлованы по ППР</h3>
-      <p>Подберём технику по объёму котлована, виду грунта и проекту производства работ. Выемка и вывоз грунта, складирование в отвал или насыпь, устройство откосов, планировка днища, крепление стенок траншей и обратная засыпка. Работали на объектах <b>ООО «ТетраСтройКоми»</b> и <b>ООО «КС Альфа»</b>.</p>
+      <h3>Котлованы по&nbsp;ППР</h3>
+      <p>Подберём технику по&nbsp;объёму котлована, виду грунта и&nbsp;проекту производства работ. Выемка и&nbsp;вывоз грунта, складирование в&nbsp;отвал или насыпь, устройство откосов, планировка днища, крепление стенок траншей и&nbsp;обратная засыпка. Работали на&nbsp;объектах <b>ООО&nbsp;«ТетраСтройКоми»</b> и&nbsp;<b>ООО&nbsp;«КС Альфа»</b>.</p>
       <button class="line-link" data-order data-line="earth">Обсудить котлован <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </article>
   </div>
@@ -811,27 +924,27 @@ header.bar{
   <div class="cases">
     <article class="case">
       <button class="zoom" aria-label="Увеличить фото «Спаренный подъём тепловоза»"><img src="img/real/example-tandem-lift.jpg" loading="lazy" alt="Спаренный подъём тепловоза"><svg><use href="#expand"/></svg></button>
-      <div class="no">2 × XCMG 25 т / Коми</div>
+      <div class="no">2 × XCMG 25&nbsp;т / Коми</div>
       <h3>Спаренный подъём тепловоза</h3>
-      <p>Два автокрана синхронно подняли тепловоз и погрузили его на железнодорожную платформу.</p>
+      <p>Два автокрана синхронно подняли тепловоз и&nbsp;погрузили его на&nbsp;железнодорожную платформу.</p>
     </article>
     <article class="case">
       <button class="zoom" aria-label="Увеличить фото «Монтаж на высоте 14 этажей»"><img src="img/real/example-zoomlion-55t.jpg" loading="lazy" alt="Монтаж на высоте 14 этажей"><svg><use href="#expand"/></svg></button>
       <div class="no">Zoomlion QY55V 55 т / Сыктывкар</div>
-      <h3>Монтаж на высоте 14 этажей</h3>
-      <p>Подняли и установили стальные секции дымоходов с помощью гуська.</p>
+      <h3>Монтаж на&nbsp;высоте 14&nbsp;этажей</h3>
+      <p>Подняли и&nbsp;установили стальные секции дымоходов с&nbsp;помощью гуська.</p>
     </article>
     <article class="case">
       <button class="zoom" aria-label="Увеличить фото «Зимний монтаж на опорах»"><img src="img/real/crane-zoomlion-30t-work.jpg" loading="lazy" alt="Зимний монтаж на опорах"><svg><use href="#expand"/></svg></button>
       <div class="no">Zoomlion ZTC300V 30 т / Коми</div>
-      <h3>Зимний монтаж на опорах</h3>
-      <p>Выезд на объект зимой. Гидравлика обеспечила плавный ход при монтаже на морозе.</p>
+      <h3>Зимний монтаж на&nbsp;опорах</h3>
+      <p>Выезд на&nbsp;объект зимой. Гидравлика обеспечила плавный ход при монтаже на&nbsp;морозе.</p>
     </article>
     <article class="case">
       <button class="zoom" aria-label="Увеличить фото «Доставка экскаватора тралом»"><img src="img/real/excavator-doosan-tral.jpg" loading="lazy" alt="Доставка экскаватора тралом"><svg><use href="#expand"/></svg></button>
       <div class="no">Doosan DX 225LCA / Трал</div>
       <h3>Доставка экскаватора тралом</h3>
-      <p>Перевезли 22-тонную гусеничную машину на объект собственным тралом. Заказчику не пришлось искать перевозчика.</p>
+      <p>Перевезли 22-тонную гусеничную машину на&nbsp;объект собственным тралом. Заказчику не&nbsp;пришлось искать перевозчика.</p>
     </article>
   </div>
   <div class="customers">
@@ -844,33 +957,59 @@ header.bar{
 <section class="wrap contacts section" id="contacts">
   <div>
     <div class="overline">Контакты и выезд</div>
-    <h2>Сыктывкар и вся Республика Коми</h2>
-    <p>Работаем с 2013 года. Диспетчер подскажет, какая машина свободна и сколько времени займёт подача на объект.</p>
-    <div class="summary"><span>Автокраны, спецтехника</span><a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a></div>
-    <div class="summary"><span>Земляные работы</span><a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a></div>
-    <div class="summary"><span>Электронная почта</span><a class="phone mail" href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a></div>
+    <h2>Сыктывкар и&nbsp;вся Республика&nbsp;Коми</h2>
+    <p>Работаем с&nbsp;2013&nbsp;года. Диспетчер подскажет, какая машина свободна и&nbsp;сколько времени займёт подача на&nbsp;объект.</p>
+    <div class="channels">
+      <div class="summary"><span>Автокраны, спецтехника</span><a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a></div>
+      <div class="summary"><span>Земляные работы</span><a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a></div>
+      <div class="summary"><span>Электронная почта</span><a class="phone mail" href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a></div>
+    </div>
     <div class="memo">
       <h3>Что назвать диспетчеру</h3>
-      <p>Вес и габариты груза, расстояние от стоянки крана до места монтажа, адрес объекта и желаемую дату.</p>
-      <h3>Для юрлиц и ИП</h3>
-      <p>Договор с НДС или без НДС, ЭДО, путевые листы, удостоверения машинистов и документы о ЧТО и ПТО.</p>
+      <p>Вес и&nbsp;габариты груза, расстояние от&nbsp;стоянки крана до&nbsp;места монтажа, адрес объекта и&nbsp;желаемую дату.</p>
+      <h3>Для&nbsp;юрлиц и&nbsp;ИП</h3>
+      <p>Договор с&nbsp;НДС или без&nbsp;НДС, ЭДО, путевые листы, удостоверения машинистов и&nbsp;документы о&nbsp;ЧТО и&nbsp;ПТО.</p>
       <a class="line-link" href="https://yandex.ru/maps/?text=Сыктывкар%20НордТрансСтрой" target="_blank" rel="noopener noreferrer"><svg><use href="#pin"/></svg>Открыть в Яндекс.Картах <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </div>
   <div class="panel">
-    <h3>Связь с нами</h3>
-    <p>Оставьте телефон и опишите задачу. Диспетчер перезвонит и поможет выбрать технику.</p>
-    <form method="dialog" novalidate>
-      <label>Ваш телефон *<input type="tel" autocomplete="tel" required maxlength="25" placeholder="+7 (912) 000-00-00"></label>
-      <label>Имя или организация<input type="text" maxlength="100" placeholder="Иван или ООО «СтройМонтаж»"></label>
-      <label>Техника или задача<textarea rows="3" maxlength="1000" placeholder="Например, автокран 50 т, котлован или щебень"></textarea></label>
-      <div class="check">
-        <input type="checkbox" required aria-label="Даю согласие на обработку персональных данных" id="main-agree">
-        <span><label for="main-agree">Даю согласие на обработку персональных данных.</label>
-          <button type="button" data-open="consent">Текст согласия</button> и <button type="button" data-open="privacy">политика обработки данных</button></span>
+    <h3>Оставить заявку</h3>
+    <p>Диспетчер проверит, свободна ли техника на&nbsp;нужную смену, и&nbsp;перезвонит.</p>
+    <form method="dialog" novalidate data-funnel="main">
+      <div class="pick-group">
+        <div class="step-label">Что нужно</div>
+        <div class="picks picks-need" role="group" aria-label="Что нужно">
+          <button type="button" class="pick" data-need="Автокран" data-line="fleet" aria-pressed="true">Автокран</button>
+          <button type="button" class="pick" data-need="Экскаватор" data-line="fleet" aria-pressed="false">Экскаватор</button>
+          <button type="button" class="pick" data-need="Погрузчик" data-line="fleet" aria-pressed="false">Погрузчик</button>
+          <button type="button" class="pick" data-need="Земляные работы" data-line="earth" aria-pressed="false">Земляные работы</button>
+          <button type="button" class="pick" data-need="Сыпучие и демонтаж" data-line="earth" aria-pressed="false">Сыпучие и&nbsp;демонтаж</button>
+        </div>
       </div>
-      <button class="btn" type="submit">Отправить заявку <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      <output role="status"></output>
+      <div class="pick-group">
+        <div class="step-label">Когда нужно</div>
+        <div class="picks picks-when" role="group" aria-label="Когда нужно">
+          <button type="button" class="pick" data-when="Сегодня" aria-pressed="false">Сегодня</button>
+          <button type="button" class="pick" data-when="Завтра" aria-pressed="true">Завтра</button>
+          <button type="button" class="pick" data-when="На неделе" aria-pressed="false">На неделе</button>
+          <button type="button" class="pick" data-when="Под проект" aria-pressed="false">Под проект</button>
+        </div>
+      </div>
+      <div class="pick-group">
+        <label class="step-label" for="main-tel">Ваш телефон</label>
+        <div class="send-row">
+          <input id="main-tel" aria-describedby="main-result" type="tel" autocomplete="tel" required maxlength="25" placeholder="+7 (___) ___-__-__">
+          <button class="btn" type="submit">Заявка <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="check">
+        <label for="main-agree"><input type="checkbox" required id="main-agree" aria-describedby="main-result">Согласен на&nbsp;обработку персональных данных</label>
+        <div class="check-links">
+          <button type="button" data-open="consent">Согласие (152‑ФЗ)</button>
+          <button type="button" data-open="privacy">Политика обработки</button>
+        </div>
+      </div>
+      <output id="main-result" role="status"></output>
     </form>
   </div>
 </section>
@@ -878,9 +1017,12 @@ header.bar{
 <footer>
   <div class="wrap end">
     <a href="#top" aria-label="В начало страницы"><img src="img/logo-nts.png" width="76" height="77" loading="lazy" alt="НордТрансСтрой"></a>
-    <div class="legal-id"><b>ООО «НордТрансСтрой» (Автокран 11)</b>
-      ИНН 1101146209 &nbsp; ОГРН 1131101008477 &nbsp; <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a> &nbsp; © 2013–2026
-      <p>Информация носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
+    <div class="legal-id"><b>ООО «НордТрансСтрой» (Автокран&nbsp;11)</b>
+      <div class="details">
+        <span>ИНН 1101146209</span><span>ОГРН 1131101008477</span>
+        <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a><span>© 2013–2026</span>
+      </div>
+      <p>Информация носит справочный характер и&nbsp;не&nbsp;является публичной офертой (ст. 437 ГК РФ).</p>
     </div>
     <aside><button data-open="privacy">Политика обработки персональных данных</button>
       <button data-open="consent">Согласие на обработку данных (152-ФЗ)</button></aside>
@@ -893,8 +1035,8 @@ header.bar{
 
 <dialog class="sheet" id="navigation" aria-labelledby="navigation-title">
   <div class="dialog-top">
-    <h2 id="navigation-title">Разделы сайта</h2>
-    <button class="close" aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button>
+    <h2 tabindex="-1" autofocus id="navigation-title">Разделы сайта</h2>
+    <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
   </div>
   <nav class="inside">
     <a href="#services">Услуги и подряд <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -905,65 +1047,103 @@ header.bar{
 </dialog>
 <dialog class="sheet" id="phones" aria-labelledby="phones-title">
   <div class="dialog-top">
-    <h2 id="phones-title">Позвонить диспетчеру</h2>
-    <button class="close" aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button>
+    <h2 tabindex="-1" autofocus id="phones-title">Позвонить диспетчеру</h2>
+    <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
   </div>
   <div class="inside">
-    <div class="summary">Автокраны, спецтехника <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a></div>
-    <div class="summary">Земляные работы <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a></div>
+    <div class="summary" data-line="fleet"><span>Автокраны, спецтехника</span> <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a></div>
+    <div class="summary" data-line="earth"><span>Земляные работы</span> <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a></div>
   </div>
 </dialog>
 <dialog class="sheet" id="lead-drawer" aria-labelledby="lead-drawer-title">
   <div class="dialog-top">
-    <h2 id="lead-drawer-title">Оставить заявку</h2>
-    <button class="close" aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button>
+    <h2 tabindex="-1" autofocus id="lead-drawer-title">Оставить заявку</h2>
+    <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
   </div>
   <div class="inside">
-    <div class="selection" hidden><img src="img/juicy/hero-crane-natural.jpg" alt=""><b></b></div>
-    <form method="dialog" novalidate>
-      <label>Ваш телефон *<input type="tel" autocomplete="tel" required maxlength="25" placeholder="+7 (912) 000-00-00"></label>
-      <label>Техника или услуга<input type="text" id="dr-machine" maxlength="120" placeholder="Например, автокран 25 т"></label>
-      <label>Коротко об объекте<textarea rows="2" maxlength="1000" placeholder="Адрес, вес груза или объём работ, дата"></textarea></label>
-      <div class="check">
-        <input type="checkbox" required aria-label="Даю согласие на обработку персональных данных" id="dr-agree">
-        <span><label for="dr-agree">Даю согласие на обработку персональных данных.</label>
-          <button type="button" data-open="consent">Текст согласия</button> и <button type="button" data-open="privacy">политика обработки данных</button></span>
+    <div class="selection" hidden>
+      <img src="img/juicy/hero-crane-natural.jpg" alt="">
+      <b></b>
+      <button type="button" aria-controls="dr-need-group">Изменить</button>
+    </div>
+    <form method="dialog" novalidate data-funnel="drawer">
+      <input type="hidden" id="dr-machine" value="">
+      <div class="pick-group" id="dr-need-group">
+        <div class="step-label">Что нужно</div>
+        <div class="picks picks-need" role="group" aria-label="Что нужно">
+          <button type="button" class="pick" data-need="Автокран" data-line="fleet" aria-pressed="true">Автокран</button>
+          <button type="button" class="pick" data-need="Экскаватор" data-line="fleet" aria-pressed="false">Экскаватор</button>
+          <button type="button" class="pick" data-need="Погрузчик" data-line="fleet" aria-pressed="false">Погрузчик</button>
+          <button type="button" class="pick" data-need="Земляные работы" data-line="earth" aria-pressed="false">Земляные работы</button>
+          <button type="button" class="pick" data-need="Сыпучие и демонтаж" data-line="earth" aria-pressed="false">Сыпучие и&nbsp;демонтаж</button>
+        </div>
       </div>
-      <button class="btn" type="submit">Жду звонка диспетчера <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      <output role="status"></output>
+      <div class="pick-group">
+        <div class="step-label">Когда нужно</div>
+        <div class="picks picks-when" role="group" aria-label="Когда нужно">
+          <button type="button" class="pick" data-when="Сегодня" aria-pressed="false">Сегодня</button>
+          <button type="button" class="pick" data-when="Завтра" aria-pressed="true">Завтра</button>
+          <button type="button" class="pick" data-when="На неделе" aria-pressed="false">На неделе</button>
+          <button type="button" class="pick" data-when="Под проект" aria-pressed="false">Под проект</button>
+        </div>
+      </div>
+      <div class="pick-group">
+        <label class="step-label" for="dr-tel">Ваш телефон</label>
+        <div class="send-row">
+          <input id="dr-tel" aria-describedby="dr-result" type="tel" autocomplete="tel" required maxlength="25" placeholder="+7 (___) ___-__-__">
+          <button class="btn" type="submit">Заявка <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="check">
+        <label for="dr-agree"><input type="checkbox" required id="dr-agree" aria-describedby="dr-result">Согласен на&nbsp;обработку персональных данных</label>
+        <div class="check-links">
+          <button type="button" data-open="consent">Согласие (152‑ФЗ)</button>
+          <button type="button" data-open="privacy">Политика обработки</button>
+        </div>
+      </div>
+      <output id="dr-result" role="status"></output>
     </form>
-    <p>Позвонить напрямую</p>
-    <div id="dispatch"></div>
+    <div id="dispatch" aria-live="polite"></div>
   </div>
 </dialog>
 <dialog class="legal" id="privacy" aria-labelledby="privacy-title">
   <div class="dialog-top">
-    <h2 id="privacy-title">Политика обработки персональных данных</h2>
-    <button class="close" aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button>
+    <h2 tabindex="-1" autofocus id="privacy-title">Политика обработки персональных данных</h2>
+    <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
   </div>
   <div class="inside">
-    <p>ООО «НордТрансСтрой» обрабатывает данные заявок на сайте avtokran11.ru для обратной связи, подбора техники и согласования условий работы в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
-    <p>Данные заявки включают телефон, а также имя, организацию и описание задачи, если вы их указали. Данные не передаются третьим лицам в рекламных целях.</p>
-    <p>Чтобы уточнить или удалить данные, напишите на <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a> или свяжитесь с диспетчером по телефону <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a> или <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a>.</p>
-    <p>В этом макете поля проверяются на устройстве. Заявки не отправляются.</p>
+    <p>ООО&nbsp;«НордТрансСтрой» обрабатывает данные заявок на&nbsp;сайте avtokran11.ru для&nbsp;обратной связи, подбора техники и&nbsp;согласования условий работы в&nbsp;соответствии с&nbsp;Федеральным законом №&nbsp;152‑ФЗ «О&nbsp;персональных данных».</p>
+    <p>Данные заявки включают телефон и&nbsp;выбранные параметры заказа (техника или вид работ, желаемый срок). Данные не&nbsp;передаются третьим лицам в&nbsp;рекламных целях.</p>
+    <p>Чтобы уточнить или удалить данные, напишите нам или позвоните диспетчеру.</p>
+    <div class="legal-links">
+      <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a>
+      <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a>
+      <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a>
+    </div>
+    <p>В&nbsp;этом макете поля проверяются на&nbsp;устройстве. Заявки не&nbsp;отправляются.</p>
   </div>
 </dialog>
 <dialog class="legal" id="consent" aria-labelledby="consent-title">
   <div class="dialog-top">
-    <h2 id="consent-title">Согласие на обработку персональных данных</h2>
-    <button class="close" aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button>
+    <h2 tabindex="-1" autofocus id="consent-title">Согласие на&nbsp;обработку персональных данных</h2>
+    <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
   </div>
   <div class="inside">
-    <p>Я даю ООО «НордТрансСтрой» (ИНН 1101146209) согласие на обработку моего телефона и указанных мной сведений об имени, организации и заказе в соответствии с 152-ФЗ.</p>
-    <p>Цель обработки данных — ответить на заявку, подобрать технику и согласовать условия работ. Согласие распространяется на сбор, запись, хранение, уточнение, использование и удаление этих данных.</p>
-    <p>Согласие действует до выполнения цели обработки или отзыва. Для отзыва можно написать на <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a> или обратиться по телефону <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a> или <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a>.</p>
-    <p>В этом макете данные не передаются.</p>
+    <p>Я даю ООО&nbsp;«НордТрансСтрой» (ИНН 1101146209) согласие на&nbsp;обработку моего телефона и&nbsp;выбранных параметров заказа в&nbsp;соответствии с&nbsp;152-ФЗ.</p>
+    <p>Цель обработки данных — ответить на&nbsp;заявку, подобрать технику и&nbsp;согласовать условия работ. Согласие распространяется на&nbsp;сбор, запись, хранение, уточнение, использование и&nbsp;удаление этих данных.</p>
+    <p>Согласие действует до&nbsp;выполнения цели обработки или отзыва. Для&nbsp;отзыва напишите нам или позвоните диспетчеру.</p>
+    <div class="legal-links">
+      <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a>
+      <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a>
+      <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a>
+    </div>
+    <p>В&nbsp;этом макете данные не&nbsp;передаются.</p>
   </div>
 </dialog>
 <dialog class="lightbox" id="photo" aria-labelledby="photo-title">
   <div class="dialog-top">
-    <h2 id="photo-title">Фото с объекта</h2>
-    <button class="close" aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button>
+    <h2 tabindex="-1" autofocus id="photo-title">Фото с&nbsp;объекта</h2>
+    <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
   </div>
   <img src="img/real/example-tandem-lift.jpg" alt="">
 </dialog>
@@ -1014,7 +1194,11 @@ header.bar{
   }
   document.querySelectorAll('[data-open]').forEach(button => {
     button.setAttribute('aria-haspopup','dialog');
-    button.addEventListener('click', () => document.getElementById(button.dataset.open).showModal());
+    button.addEventListener('click', () => {
+      const dialog = document.getElementById(button.dataset.open);
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
   });
   document.querySelectorAll('#navigation a').forEach(link => {
     link.addEventListener('click', () => link.closest('dialog').close());
@@ -1023,25 +1207,61 @@ header.bar{
   const drawer = document.querySelector('#lead-drawer');
   const selection = drawer.querySelector('.selection');
   const dispatch = drawer.querySelector('#dispatch');
-  const lines = document.querySelectorAll('#phones .summary');
+  const needGroup = drawer.querySelector('#dr-need-group');
+  const lines = new Map(Array.from(document.querySelectorAll('#phones [data-line]'),
+    line => [line.dataset.line, line]));
+  const drawerForm = drawer.querySelector('form');
+  const machineField = drawer.querySelector('#dr-machine');
+  const selectedNeed = form => form.querySelector('[data-need][aria-pressed=true]');
+
+  function clearStatus(form) {
+    const output = form.querySelector('output');
+    output.textContent = '';
+    output.classList.remove('ok');
+    form.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
+  }
+
+  function renderDispatch(lineKey) {
+    drawer.dataset.line = lineKey;
+    dispatch.replaceChildren(lines.get(lineKey).cloneNode(true));
+  }
+
+  function showNeeds() {
+    selection.hidden = true;
+    needGroup.hidden = false;
+    machineField.value = '';
+    renderDispatch(selectedNeed(drawerForm).dataset.line);
+  }
+
+  selection.querySelector('button').addEventListener('click', () => {
+    showNeeds();
+    clearStatus(drawerForm);
+    selectedNeed(drawerForm).focus();
+  });
+
   document.querySelectorAll('[data-order]').forEach(button => {
     button.setAttribute('aria-haspopup','dialog');
     button.addEventListener('click', () => {
       const row = button.closest('article');
-      const name = row?.querySelector('h3').textContent || '';
-      const image = row?.querySelector('img');
-      const category = button.dataset.line || row?.dataset.cat;
-      selection.hidden = !row;
-      selection.querySelector('b').textContent = name;
-      selection.querySelector('img').hidden = !image;
-      if (image) selection.querySelector('img').src = image.src;
-      drawer.querySelector('#dr-machine').value = name;
-      drawer.querySelector('output').textContent = '';
-      drawer.querySelector('[type=checkbox]').checked = false;
-      dispatch.replaceChildren();
-      lines.forEach((line, index) => {
-        if (!category || index === (category === 'earth' ? 1 : 0)) dispatch.append(line.cloneNode(true));
-      });
+      clearStatus(drawerForm);
+      drawerForm.querySelector('[type=checkbox]').checked = false;
+      if (row) {
+        const name = row.querySelector('h3').textContent;
+        const image = row.querySelector('img');
+        const preview = selection.querySelector('img');
+        selection.hidden = false;
+        needGroup.hidden = true;
+        selection.querySelector('b').textContent = name;
+        preview.hidden = !image;
+        if (image) {
+          preview.src = image.src;
+          preview.classList.toggle('cutout', image.classList.contains('cutout'));
+        }
+        machineField.value = name;
+        renderDispatch(button.dataset.line || 'fleet');
+      } else {
+        showNeeds();
+      }
       drawer.showModal();
       drawer.scrollTop = 0;
     });
@@ -1049,6 +1269,7 @@ header.bar{
 
   const photo = document.querySelector('#photo');
   document.querySelectorAll('.zoom').forEach(button => {
+    button.setAttribute('aria-haspopup','dialog');
     button.addEventListener('click', () => {
       const image = button.querySelector('img');
       photo.querySelector('img').src = image.src;
@@ -1058,23 +1279,47 @@ header.bar{
     });
   });
 
-  // Только локальная проверка макета. Данные не сохраняются и не отправляются.
-  document.querySelectorAll('form').forEach(form => {
+  // Переключатели плиток и локальная проверка макета (данные не сохраняются и не отправляются).
+  document.querySelectorAll('form[data-funnel]').forEach(form => {
     const tel = form.querySelector('[type=tel]');
     const agree = form.querySelector('[type=checkbox]');
     const output = form.querySelector('output');
-    form.addEventListener('input', () => { output.textContent = ''; });
+    form.querySelectorAll('.picks').forEach(group => {
+      group.addEventListener('click', event => {
+        const btn = event.target.closest('.pick');
+        if (!btn) return;
+        group.querySelectorAll('.pick').forEach(item => item.setAttribute('aria-pressed', item === btn));
+        clearStatus(form);
+        if (form.dataset.funnel === 'drawer' && btn.dataset.line) {
+          renderDispatch(btn.dataset.line);
+        }
+      });
+    });
+    form.addEventListener('input', () => clearStatus(form));
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const digits = tel.value.replace(/\D/g,'');
-      if (!/^(?:[78])?\d{10}$/.test(digits) || !/^\+?[\d\s()\-]+$/.test(tel.value.trim())) {
-        output.textContent = 'Проверьте номер телефона. Укажите 10 цифр или 11 цифр с 7 или 8 в начале.';
+      clearStatus(form);
+      const phone = tel.value.trim();
+      const digits = phone.replace(/\D/g, '');
+      const valid = /^\+?[\d\s()-]+$/.test(phone) &&
+        (phone.startsWith('+') ? /^7\d{10}$/ : /^[78]?\d{10}$/).test(digits);
+      if (!valid) {
+        output.textContent = 'Проверьте телефон. Введите 10 цифр или 11 цифр с 7 или 8 в начале.';
+        tel.setAttribute('aria-invalid', 'true');
         tel.focus();
       } else if (!agree.checked) {
         output.textContent = 'Подтвердите согласие на обработку персональных данных.';
+        agree.setAttribute('aria-invalid', 'true');
         agree.focus();
       } else {
-        output.textContent = 'Форма заполнена верно. Это макет, заявка не отправлена.';
+        const machine = form === drawerForm ? machineField.value : '';
+        const need = selectedNeed(form).dataset;
+        const topic = machine || need.need;
+        const when = form.querySelector('[data-when][aria-pressed=true]').dataset.when;
+        const line = lines.get(machine ? drawer.dataset.line : need.line);
+        const dispatcher = line.querySelector('a').textContent;
+        output.className = 'ok';
+        output.textContent = `${topic}. ${when}. В макете заявка не отправляется. Телефон диспетчера ${dispatcher}.`;
       }
       output.scrollIntoView({block:'nearest'});
     });
