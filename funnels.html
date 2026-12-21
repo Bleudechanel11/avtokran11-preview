@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="theme-color" content="#181c20">
+<title>Автокран 11 — Стенд 3 вариантов воронки заказа</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --ink:#191e23;--coal:#181c20;--muted:#525d66;--paper:#f0f3f5;--line:#d5dce0;
+  --signal:#ff7929;--rust:#ae4000;--pad:clamp(16px,4.5vw,76px);
+  --mono:600 12px/1.35 "JetBrains Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:400 16px/1.5 "Golos Text",Arial,sans-serif}
+html:has(dialog[open]){overflow:hidden}
+body,h1,h2,h3,h4,p,ul,dl,dd{margin:0}
+a,button{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button,input,textarea{font:inherit;border:0;border-radius:0;background:none;color:inherit;padding:0}
+img{max-width:100%;display:block}
+svg{display:block;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;flex:none}
+:focus-visible{outline:3px solid #1689dd;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:min(calc(100% - 2 * var(--pad)),1440px);margin-inline:auto}
+h1,h2,h3,.brand,.btn,.phone,.tab-btn,.tile b,.step-num{font-family:Onest,Arial,sans-serif}
+h1,h2,h3{line-height:1.1;letter-spacing:-.035em}
+.phone{font-weight:700;letter-spacing:-.025em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.overline{display:flex;align-items:center;gap:10px;font:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.overline:before{content:"";display:inline-block;width:24px;height:11px;transform:skewX(-23deg);margin-left:2px;
+  background:repeating-linear-gradient(90deg,var(--signal) 0 5px,transparent 5px 9px)}
+
+/* Шапка v8 */
+header.bar{
+  position:sticky;top:0;z-index:10;isolation:isolate;overflow:clip;
+  display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px;
+  width:100%;padding-inline:max(var(--pad),50% - 720px);
+  color:#fff;background:#15191d;box-shadow:inset 0 -1px #ffffff26;
+}
+.bar .brand{display:flex;align-items:center;position:relative;align-self:stretch;gap:34px;font-size:23px;font-weight:800;letter-spacing:-.05em;white-space:nowrap}
+.bar .brand img{width:48px;height:auto}
+.bar .brand:before{content:"";position:absolute;inset:0 auto 0 -50vw;pointer-events:none;
+  width:calc(50vw + 68px);background:#fff;transform:skewX(-14.65deg);z-index:-1}
+.bar b{color:var(--signal)}
+.bar small{display:block;font:400 11px/1.3 "Golos Text",sans-serif;letter-spacing:0;color:#c8d0d6;margin-top:3px}
+.bar .back-link{font:600 14px Onest,sans-serif;color:#dbe2e7;border:1px solid #48525b;padding:8px 14px;border-radius:2px;white-space:nowrap;transition:border-color .15s,color .15s}
+.bar .back-link:hover{border-color:var(--signal);color:var(--signal)}
+.bar .numbers{display:flex;align-items:center;gap:20px}
+.bar .numbers a+a{border-left:1px solid #59616a;padding-left:20px}
+.bar .numbers .phone{font-size:17px;line-height:1.3}
+.bar .numbers a:hover{color:var(--signal)}
+.bar .numbers small:before{content:"";display:inline-block;width:5px;height:9px;margin-right:7px;background:var(--signal);transform:skewX(-15deg)}
+
+/* Панель управления стендом */
+.stand-ctrl{background:var(--coal);color:#fff;border-bottom:3px solid var(--signal);padding:24px 0 26px}
+.stand-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.stand-head h1{font-size:clamp(24px,2.5vw,38px);font-weight:800}
+.stand-head p{color:#c6cdd2;font-size:14px;max-width:540px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tab-btn{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+  padding:14px 16px;background:#22282e;border:1px solid #3c464f;border-radius:3px;color:#e6ebef;
+  transition:border-color .15s,background .15s;
+}
+.tab-btn:hover{border-color:#788591;background:#283038}
+.tab-btn[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--signal);box-shadow:inset 4px 0 0 var(--signal)}
+.tab-btn .tag{font:var(--mono);color:var(--signal);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.tab-btn[aria-pressed=true] .tag{color:var(--rust)}
+.tab-btn strong{font-size:16px;font-weight:750;line-height:1.2}
+.tab-btn span{font:400 13px/1.35 "Golos Text",sans-serif;color:#aeb7bf}
+.tab-btn[aria-pressed=true] span{color:var(--muted)}
+
+.drawer-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid #303840}
+.drawer-bar .lbl{font:var(--mono);color:#adb7bf;text-transform:uppercase;margin-right:4px}
+.trigger-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:2px;
+  background:#2a323a;border:1px solid #49545e;color:#fff;font:600 13px Onest,sans-serif;transition:border-color .15s,background .15s;
+}
+.trigger-btn:hover{border-color:var(--signal);background:#333d47}
+.trigger-btn svg{width:15px;height:15px;color:var(--signal)}
+
+/* Кнопки v8 */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:48px;padding:11px 20px;
+  font-size:15px;font-weight:700;line-height:1.2;color:#111619;background:var(--signal);border-radius:3px;
+  transition:background .15s,color .15s;white-space:nowrap;
+}
+.btn:hover{background:#ff9447}
+.btn.black{background:var(--ink);color:#fff}
+.btn.black:hover{background:#343f48}
+.btn.outline{background:#fff;color:var(--ink);border:1px solid #aeb8c0}
+.btn.outline:hover{border-color:var(--ink);background:var(--paper)}
+.btn.full{width:100%;justify-content:space-between}
+.btn svg{width:18px;height:18px;stroke-width:2.1}
+
+/* Контекст страницы (как блок Контакты в v8) */
+.stage-sec{padding:40px 0 64px}
+.stage-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:clamp(24px,4.5vw,64px);align-items:start}
+.context-col h2{font-size:clamp(28px,2.8vw,44px);margin-bottom:14px}
+.context-col>p{color:var(--muted);font-size:15px;margin-bottom:20px}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.summary .phone{font-size:clamp(18px,1.5vw,24px)}
+.summary .mail{font-size:clamp(15px,1.3vw,19px);overflow-wrap:anywhere}
+.summary a:hover{color:var(--rust)}
+.pros-box{margin-top:22px;padding:18px 20px;background:var(--paper);border-left:3px solid var(--ink);font-size:14px}
+.pros-box b{display:block;font-family:Onest,sans-serif;font-size:15px;margin-bottom:6px}
+.pros-box ul{padding-left:18px;color:#3d4750;display:grid;gap:5px}
+.pros-box li::marker{color:var(--rust)}
+
+/* Общая панель воронки */
+.funnel-panel{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--ink);padding:clamp(20px,2.8vw,38px);border-radius:2px}
+.funnel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.funnel-head h3{font-size:clamp(22px,2vw,29px);line-height:1.12}
+.funnel-head p{font-size:14px;color:var(--muted);margin-top:6px}
+.badge{font:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:5px 9px;background:#fff;border:1px solid var(--line);color:var(--ink);white-space:nowrap;border-radius:2px}
+.badge.hot{background:var(--coal);color:var(--signal);border-color:var(--coal)}
+
+.group{margin-top:18px}
+.group:first-of-type{margin-top:0}
+.group-lbl{display:flex;align-items:center;justify-content:space-between;font:600 13px/1.3 Onest,sans-serif;color:var(--ink);margin-bottom:9px;letter-spacing:-.01em}
+.group-lbl span{font:var(--mono);color:var(--muted);font-size:11px}
+
+/* Плитки-переключатели */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles.one{grid-template-columns:1fr}
+.tile{
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;
+  padding:11px 13px;background:#fff;border:1px solid #c3cdd4;border-radius:2px;
+  transition:border-color .14s,background .14s,color .14s;min-height:46px;justify-content:center;
+}
+.tile:hover{border-color:var(--ink)}
+.tile[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:inset 3px 0 0 var(--signal)}
+.tile b{font-size:14px;font-weight:700;line-height:1.25}
+.tile small{font-size:12px;color:var(--muted);line-height:1.3}
+.tile[aria-pressed=true] small{color:#cfd6dc}
+.tile.wide{grid-column:1/-1}
+
+/* Поле телефона и 152-ФЗ */
+.tel-row{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px}
+.tel-row.stack{grid-template-columns:1fr}
+input[type=tel]{
+  width:100%;min-width:0;min-height:48px;background:#fff;border:1px solid #9eabb4;border-radius:2px;
+  padding:11px 14px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;
+}
+input[type=tel]:focus{border-color:var(--ink);outline:none;box-shadow:inset 0 0 0 1px var(--ink)}
+input[type=tel]::placeholder{color:#77838c;font-weight:400}
+
+.check{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:#4a555e;line-height:1.4;margin-top:12px;cursor:pointer}
+.check input{flex:none;width:16px;height:16px;accent-color:var(--ink);margin:2px 0 0}
+.check a{text-decoration:underline;text-underline-offset:2px}
+
+/* Подсказка активного диспетчера */
+.route-note{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+  margin-top:14px;padding:10px 13px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--signal);font-size:13px;
+}
+.route-note span{color:var(--muted)}
+.route-note a.phone{font-size:15px;color:var(--ink)}
+.route-note a.phone:hover{color:var(--rust)}
+.mail-hint{margin-top:10px;font-size:13px;color:var(--muted)}
+.mail-hint a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.mail-hint a:hover{color:var(--rust)}
+
+/* Результат демо-отправки ("Что увидит диспетчер") */
+.dispatch-preview{
+  margin-top:14px;padding:14px 16px;background:var(--coal);color:#fff;border-left:4px solid var(--signal);border-radius:2px;font-size:13.5px;
+}
+.dispatch-preview .dp-top{font:var(--mono);color:var(--signal);font-size:11px;text-transform:uppercase;margin-bottom:6px}
+.dispatch-preview dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.dispatch-preview dt{color:#adb7bf}
+.dispatch-preview dd{font-weight:600}
+.form-err{margin-top:10px;padding:10px 12px;background:#ffe5cb;color:#6e2600;font-size:13.5px;font-weight:600;border-radius:2px}
+
+/* Вариант 2: пошаговый квиз */
+.progress{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:18px}
+.progress i{display:block;height:5px;background:#cfd6dc;border-radius:1px;transition:background .15s}
+.progress i.done{background:var(--ink)}
+.progress i.active{background:var(--signal)}
+.step-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.step-num{font:var(--mono);color:var(--rust);font-size:12px}
+.back-step{font:600 13px Onest,sans-serif;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.back-step:hover{color:var(--ink)}
+.quiz-cards{display:grid;gap:9px}
+.quiz-card{
+  display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;text-align:left;
+  padding:14px 16px;background:#fff;border:1px solid #c3cdd4;border-radius:2px;transition:border-color .15s,box-shadow .15s;
+}
+.quiz-card:hover{border-color:var(--signal);box-shadow:0 3px 12px #1726350f}
+.quiz-card .n{font:var(--mono);color:var(--rust);font-size:13px}
+.quiz-card b{display:block;font-family:Onest,sans-serif;font-size:15.5px;line-height:1.2}
+.quiz-card small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.quiz-card svg{width:18px;height:18px;color:var(--muted)}
+.quiz-card:hover svg{color:var(--rust)}
+.rec-box{background:var(--coal);color:#fff;padding:16px 18px;border-left:4px solid var(--signal);margin-bottom:16px;border-radius:2px}
+.rec-box .rec-tag{font:var(--mono);color:var(--signal);font-size:11px;text-transform:uppercase;margin-bottom:5px}
+.rec-box b{display:block;font-family:Onest,sans-serif;font-size:18px;line-height:1.25}
+.rec-box p{color:#cfd6dc;font-size:13.5px;margin-top:6px}
+.rec-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rec-chips span{font:var(--mono);font-size:11px;background:#293138;color:#e6ebef;padding:4px 8px;border-radius:2px}
+
+/* Вариант 3: Прямой контакт + 1 поле */
+.lines-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.line-card{background:#fff;border:1px solid #c3cdd4;padding:16px;border-radius:2px;display:flex;flex-direction:column;gap:8px}
+.line-card .lc-tag{font:var(--mono);font-size:11px;color:var(--rust);text-transform:uppercase}
+.line-card .phone{font-size:clamp(18px,1.55vw,22px);color:var(--ink)}
+.line-card p{font-size:13px;color:var(--muted);line-height:1.4;margin-bottom:4px}
+.line-card .lc-actions{margin-top:auto;display:grid;gap:7px}
+.line-card .btn{min-height:42px;padding:9px 14px;font-size:14px}
+.callback-box{background:#fff;border:1px solid var(--ink);border-left:4px solid var(--signal);padding:18px;border-radius:2px}
+.callback-box h4{font-family:Onest,sans-serif;font-size:18px;margin-bottom:4px}
+.callback-box>p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.msgr-note{margin-top:12px;padding:10px 12px;background:#e6ecf0;font-size:12.5px;color:#3d4750;border-radius:2px}
+
+/* Режим сравнения всех 3 рядом */
+.compare-grid{display:grid;grid-template-columns:1fr;gap:28px}
+.compare-row{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:28px;align-items:start;padding-top:24px;border-top:1px solid var(--line)}
+.compare-row:first-child{border-top:0;padding-top:0}
+.compare-meta .cm-no{font:var(--mono);color:var(--rust);margin-bottom:6px}
+.compare-meta h3{font-size:23px;margin-bottom:8px}
+.compare-meta p{font-size:14px;color:var(--muted);margin-bottom:12px}
+.compare-meta ul{padding-left:18px;font-size:13.5px;color:#3d4750;display:grid;gap:5px}
+.compare-meta li::marker{color:var(--rust)}
+
+/* Контекстная карточка выбранной машины в шторке */
+.machine-ctx{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);padding:10px;margin-bottom:16px;border-radius:2px}
+.machine-ctx img{width:84px;aspect-ratio:1.45;object-fit:cover;border-radius:2px;flex:none}
+.machine-ctx b{display:block;font-family:Onest,sans-serif;font-size:15px;line-height:1.2}
+.machine-ctx small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+
+/* Боковая шторка v8 */
+dialog.sheet{box-sizing:border-box;border:0;padding:0;width:520px;max-width:100%;height:100%;max-height:100dvh;margin:0 0 0 auto;color:var(--ink);overscroll-behavior:contain}
+dialog.sheet::backdrop{background:#0b0f14b8}
+.dialog-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-bottom:1px solid var(--line);padding:14px 24px}
+.dialog-top h2{font-size:21px}
+.close{width:42px;height:42px;display:grid;place-items:center;background:var(--paper);border-radius:2px}
+.close:hover{background:#dce1e4}
+.sheet-body{padding:20px 24px 28px}
+.sheet-body .funnel-panel{padding:0;background:transparent;border:0}
+
+@media(max-width:1100px){
+  .tabs{grid-template-columns:1fr 1fr}
+  .stage-grid,.compare-row{grid-template-columns:1fr}
+  .bar .numbers{display:none}
+}
+@media(max-width:680px){
+  .tabs{grid-template-columns:1fr}
+  .tiles.four,.lines-2,.tel-row{grid-template-columns:1fr}
+  .tiles.three{grid-template-columns:1fr 1fr}
+  .bar{min-height:64px}
+  .bar .brand{font-size:19px;gap:26px}
+  .bar .brand img{width:38px}
+  .bar .brand:before{width:calc(50vw + 50px)}
+  .bar .back-link{padding:6px 10px;font-size:12.5px}
+  dialog.sheet{height:auto;max-height:94dvh;width:100%;margin:auto 0 0}
+  .sheet-body{padding:16px var(--pad) 24px}
+  .dialog-top{padding:12px var(--pad)}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+  <symbol id="call" viewBox="0 0 24 24"><path d="M3 3h5l2 5-3 3a18 18 0 0 0 6 6l3-3 5 2v5C12 23 1 12 3 3Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+
+<header class="bar">
+  <a class="brand" href="index.html"><img src="img/logo-nts-mark.png" alt="" width="48" height="37">
+    <span>Автокран <b>11</b><small>Стенд воронок заказа</small></span>
+  </a>
+  <a class="back-link" href="index.html">← На главную стенда</a>
+  <div class="numbers">
+    <a class="phone" href="tel:+79128644400"><small>Автокраны, спецтехника</small>+7 (912) 864-44-00</a>
+    <a class="phone" href="tel:+79125633000"><small>Земляные работы</small>+7 (912) 56-33-000</a>
+  </div>
+</header>
+
+<section class="stand-ctrl">
+  <div class="wrap">
+    <div class="stand-head">
+      <div>
+        <h1>3 варианта воронки вместо анкеты</h1>
+      </div>
+      <p>Переключай варианты ниже, кликай плитки и вводи любой тестовый номер — внизу покажется, какая именно заявка прилетит диспетчеру.</p>
+    </div>
+
+    <div class="tabs" role="group" aria-label="Выбор варианта воронки">
+      <button class="tab-btn" data-mode="v1" aria-pressed="true">
+        <div class="tag">Вариант 01 · Рекомендуем</div>
+        <strong>Пульт: 2 клика + телефон</strong>
+        <span>Без полей для текста. Выбор техники и срока за 5 секунд.</span>
+      </button>
+      <button class="tab-btn" data-mode="v2" aria-pressed="false">
+        <div class="tag">Вариант 02</div>
+        <strong>Подбор за 3 вопроса</strong>
+        <span>Пошаговый подбор класса техники под груз и локацию.</span>
+      </button>
+      <button class="tab-btn" data-mode="v3" aria-pressed="false">
+        <div class="tag">Вариант 03</div>
+        <strong>Звонок + 1 поле</strong>
+        <span>Фокус на прямых линиях диспетчеров и обратный звонок.</span>
+      </button>
+      <button class="tab-btn" data-mode="all" aria-pressed="false">
+        <div class="tag">Обзор</div>
+        <strong>Все 3 варианта сразу</strong>
+        <span>Посмотреть и сравнить все три панели на одном экране.</span>
+      </button>
+    </div>
+
+    <div class="drawer-bar">
+      <span class="lbl">Проверить боковую шторку:</span>
+      <button class="trigger-btn" data-open-drawer="hero">Из Hero «Оставить заявку» <svg><use href="#arrow"/></svg></button>
+      <button class="trigger-btn" data-open-drawer="crane">С карточки «Zoomlion 30 т» <svg><use href="#arrow"/></svg></button>
+      <button class="trigger-btn" data-open-drawer="earth">С блока «Котлованы по ППР» <svg><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap stage-sec">
+  <!-- Режим 1 варианта в контексте раздела Контакты -->
+  <div id="single-view" class="stage-grid">
+    <div class="context-col">
+      <div class="overline">Контакты и выезд</div>
+      <h2>Сыктывкар и вся Республика Коми</h2>
+      <p>Работаем с 2013 года. Вся техника сдаётся посменно — от 1 смены (8 ч), почасовой аренды нет.</p>
+      <div class="summary"><span>Автокраны, спецтехника</span><a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a></div>
+      <div class="summary"><span>Земляные работы</span><a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a></div>
+      <div class="summary"><span>Электронная почта</span><a class="phone mail" href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a></div>
+      <div class="pros-box" id="variant-notes"></div>
+    </div>
+    <div id="single-mount"></div>
+  </div>
+
+  <!-- Режим сравнения всех 3 вариантов сразу -->
+  <div id="compare-view" class="compare-grid" hidden>
+    <div class="compare-row">
+      <div class="compare-meta">
+        <div class="cm-no">ВАРИАНТ 01 · РЕКОМЕНДУЕМ</div>
+        <h3>Пульт: 2 клика + телефон</h3>
+        <p>Убирает текстовые поля «Имя», «Организация» и «Опишите задачу». Прораб с телефона за 5 секунд тыкает 2 кнопки и вводит номер.</p>
+        <ul>
+          <li>Диспетчер сразу видит технику, срок и нужную линию.</li>
+          <li>При клике с карточки машины техника уже выбрана — остаётся 1 тап.</li>
+          <li>Ноль лишней печати на морозе или в машине.</li>
+        </ul>
+      </div>
+      <div id="compare-v1"></div>
+    </div>
+
+    <div class="compare-row">
+      <div class="compare-meta">
+        <div class="cm-no">ВАРИАНТ 02</div>
+        <h3>Подбор за 3 вопроса</h3>
+        <p>Помогает клиенту, который не знает, какой тоннаж или машина нужны. В конце даёт рекомендацию и 1 поле для телефона (без выдуманных цен).</p>
+        <ul>
+          <li>Снимает страх ошибиться с вылетом стрелы или классом техники.</li>
+          <li>Вовлекает: нажав 3 кнопки, человек почти не бросает на телефоне.</li>
+          <li>С карточки конкретной машины можно вести сразу на финал.</li>
+        </ul>
+      </div>
+      <div id="compare-v2"></div>
+    </div>
+
+    <div class="compare-row">
+      <div class="compare-meta">
+        <div class="cm-no">ВАРИАНТ 03</div>
+        <h3>Прямой контакт + 1 поле</h3>
+        <p>Вообще без анкеты: две чёткие карточки прямого звонка/почты под разные задачи + максимально короткий обратный звонок из 1 поля.</p>
+        <ul>
+          <li>Нулевое трение для клиентов, которые не дружат с формами.</li>
+          <li>Удобно добавить кнопки Telegram / MAX прямо на карточки линий.</li>
+          <li>Минус: при обратном звонке детали задачи уточняются голосом.</li>
+        </ul>
+      </div>
+      <div id="compare-v3"></div>
+    </div>
+  </div>
+</main>
+
+<dialog class="sheet" id="demo-drawer" aria-labelledby="drawer-title">
+  <div class="dialog-top">
+    <h2 id="drawer-title">Заявка</h2>
+    <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+  </div>
+  <div class="sheet-body" id="drawer-mount"></div>
+</dialog>
+
+<script>
+(() => {
+  const LINES = {
+    fleet: { label: 'Автокраны, спецтехника', phone: '+7 (912) 864-44-00', href: 'tel:+79128644400' },
+    earth: { label: 'Земляные работы', phone: '+7 (912) 56-33-000', href: 'tel:+79125633000' }
+  };
+
+  const NOTES = {
+    v1: `<b>Почему работает Вариант 1 («2 клика + телефон»):</b>
+      <ul>
+        <li>Нет пустой анкеты и набора текста с телефона — 2 нажатия и 10 цифр номера.</li>
+        <li>Заявка сама привязывается к нужному диспетчеру (864-44-00 или 56-33-000).</li>
+        <li>Если нажали «Заказать» на конкретной машине в каталоге — она уже подставлена.</li>
+      </ul>`,
+    v2: `<b>Почему работает Вариант 2 («Подбор за 3 вопроса»):</b>
+      <ul>
+        <li>Помогает частникам и снабженцам, которые не знают нужный тоннаж крана.</li>
+        <li>В финале показывает понятную рекомендацию без выдуманного калькулятора цен.</li>
+        <li>На телефоне всегда один простой вопрос на экране — легко нажимать пальцем.</li>
+      </ul>`,
+    v3: `<b>Почему работает Вариант 3 («Прямой контакт + 1 поле»):</b>
+      <ul>
+        <li>Максимально короткая дорога к живому диспетчеру — звонок или почта в 1 клик.</li>
+        <li>Обратный звонок состоит буквально из 1 поля телефона и 1 кнопки.</li>
+        <li>Легко дополнить кнопками Telegram / MAX, если они есть на рабочих номерах.</li>
+      </ul>`
+  };
+
+  const CTX_PRESETS = {
+    hero: null,
+    crane: { title: 'Zoomlion ZTC300V (30 т)', sub: 'Стрела 42 м + гусёк 8 м · от 1 смены', img: 'img/real/crane-zoomlion-30t.jpg', need: 'Автокран 25–200 т', line: 'fleet' },
+    earth: { title: 'Котлованы по ППР', sub: 'Выемка и вывоз грунта, откосы, обратная засыпка', img: 'img/juicy/excavator.jpg', need: 'Земляные работы / котлован', line: 'earth' }
+  };
+
+  function validatePhone(val) {
+    const digits = val.replace(/\D/g, '');
+    return /^(?:[78])?\d{10}$/.test(digits) && /^\+?[\d\s()\-]+$/.test(val.trim());
+  }
+
+  function ctxHtml(ctx) {
+    if (!ctx) return '';
+    return `<div class="machine-ctx"><img src="${ctx.img}" alt=""><div><b>${ctx.title}</b><small>${ctx.sub}</small></div></div>`;
+  }
+
+  /* ==================== ВАРИАНТ 1: Пульт 2 клика + телефон ==================== */
+  function renderV1(mount, ctx = null) {
+    const needs = [
+      { name: 'Автокран 25–200 т', sub: 'Стрелы 21–95 м', line: 'fleet' },
+      { name: 'Экскаватор Doosan', sub: '3 машины в парке', line: 'fleet' },
+      { name: 'Погрузчик LiuGong', sub: 'Ковш 1,8 м³ · 3 т', line: 'fleet' },
+      { name: 'Земляные работы / котлован', sub: 'По ППР под ключ', line: 'earth' },
+      { name: 'Сыпучие / демонтаж', sub: 'Щебень, песок, снос', line: 'earth', wide: true }
+    ];
+    const whens = ['Сегодня / срочно', 'Завтра', 'На этой неделе', 'Под проект'];
+    const uid = 'v1_' + Math.random().toString(36).slice(2, 7);
+
+    let selNeed = ctx ? (needs.find(n => n.name === ctx.need) || needs[0]) : needs[0];
+    let selWhen = whens[1];
+
+    mount.innerHTML = `
+      <div class="funnel-panel">
+        <div class="funnel-head">
+          <div>
+            <h3>Заказать смену за 2 клика</h3>
+            <p>Без длинной анкеты — диспетчер проверит свободную машину и перезвонит.</p>
+          </div>
+          <span class="badge hot">От 1 смены</span>
+        </div>
+        ${ctxHtml(ctx)}
+        <div class="group" ${ctx ? 'hidden' : ''}>
+          <div class="group-lbl">1. Что нужно <span>1 нажатие</span></div>
+          <div class="tiles" data-needs></div>
+        </div>
+        <div class="group">
+          <div class="group-lbl">${ctx ? '1' : '2'}. Когда нужна техника <span>1 нажатие</span></div>
+          <div class="tiles" data-whens></div>
+        </div>
+        <div class="group">
+          <div class="group-lbl">${ctx ? '2' : '3'}. Куда перезвонить <span>только телефон</span></div>
+          <form novalidate>
+            <div class="tel-row">
+              <input type="tel" autocomplete="tel" placeholder="+7 (912) ___-__-__" maxlength="25" required>
+              <button class="btn" type="submit">Узнать смену <svg><use href="#arrow"/></svg></button>
+            </div>
+            <label class="check" for="${uid}_ok">
+              <input type="checkbox" id="${uid}_ok">
+              <span>Даю согласие на обработку персональных данных по 152-ФЗ (<a href="index.html#contacts">условия</a>)</span>
+            </label>
+          </form>
+          <div data-feedback></div>
+          <div class="route-note" data-route></div>
+          <div class="mail-hint">Для юрлиц: реквизиты, смету или ППР можно сразу прислать на <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a></div>
+        </div>
+      </div>
+    `;
+
+    const needsEl = mount.querySelector('[data-needs]');
+    const whensEl = mount.querySelector('[data-whens]');
+    const routeEl = mount.querySelector('[data-route]');
+    const fbEl = mount.querySelector('[data-feedback]');
+    const form = mount.querySelector('form');
+
+    function updateRoute() {
+      const line = LINES[ctx ? ctx.line : selNeed.line];
+      routeEl.innerHTML = `<span>Линия: <b>${line.label}</b> — или позвоните сразу</span><a class="phone" href="${line.href}">${line.phone}</a>`;
+    }
+
+    function drawTiles() {
+      needsEl.innerHTML = needs.map((n, i) => `
+        <button type="button" class="tile ${n.wide ? 'wide' : ''}" data-ni="${i}" aria-pressed="${n.name === selNeed.name}">
+          <b>${n.name}</b><small>${n.sub}</small>
+        </button>`).join('');
+      whensEl.innerHTML = whens.map((w, i) => `
+        <button type="button" class="tile" data-wi="${i}" aria-pressed="${w === selWhen}">
+          <b>${w}</b>
+        </button>`).join('');
+      needsEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        selNeed = needs[+b.dataset.ni];
+        fbEl.innerHTML = '';
+        drawTiles(); updateRoute();
+      }));
+      whensEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        selWhen = whens[+b.dataset.wi];
+        fbEl.innerHTML = '';
+        drawTiles();
+      }));
+    }
+
+    drawTiles(); updateRoute();
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const tel = form.querySelector('input[type=tel]').value;
+      const ok = form.querySelector('input[type=checkbox]').checked;
+      if (!validatePhone(tel)) {
+        fbEl.innerHTML = `<div class="form-err">Введите корректный номер телефона (например, +7 912 000-00-00).</div>`;
+        return;
+      }
+      if (!ok) {
+        fbEl.innerHTML = `<div class="form-err">Нужно отметить согласие на обработку данных (152-ФЗ).</div>`;
+        return;
+      }
+      const line = LINES[ctx ? ctx.line : selNeed.line];
+      const target = ctx ? ctx.title : selNeed.name;
+      fbEl.innerHTML = `
+        <div class="dispatch-preview">
+          <div class="dp-top">Демо: вот что прилетит диспетчеру</div>
+          <dl>
+            <dt>Линия</dt><dd>${line.label} (${line.phone})</dd>
+            <dt>Техника / задача</dt><dd>${target}</dd>
+            <dt>Когда нужно</dt><dd>${selWhen}</dd>
+            <dt>Телефон клиента</dt><dd>${tel.trim()}</dd>
+          </dl>
+        </div>`;
+    });
+  }
+
+  /* ==================== ВАРИАНТ 2: Подбор за 3 вопроса ==================== */
+  function renderV2(mount, ctx = null) {
+    const uid = 'v2_' + Math.random().toString(36).slice(2, 7);
+    const state = {
+      step: ctx ? 4 : 1,
+      dir: ctx ? (ctx.line === 'earth' ? 'earth' : 'crane') : null,
+      detail: ctx ? ctx.title : null,
+      loc: 'Сыктывкар / Эжва',
+      when: 'Сегодня / завтра'
+    };
+
+    const STEP2 = {
+      crane: [
+        { title: 'До 5 т — плиты, сруб, кровля', sub: 'Разгрузка фур, частный дом, база', rec: 'Автокраны 25 т (Урал вездеход, КАМАЗ 6×6, МАЗ 6×4)' },
+        { title: '5–15 т — строймонтаж, конструкции', sub: 'Промплощадки, балки, перекрытия', rec: 'Автокраны 30–55 т (Zoomlion 30 т, Ивановец 50 т, Zoomlion 55 т)' },
+        { title: 'Высокий или тяжёлый объект (12–16 эт.)', sub: 'Тяжёлые узлы, большой вылет стрелы', rec: 'Тяжёлые краны 55–200 т (Zoomlion 55 т, Liebherr 90–200 т)' },
+        { title: 'Не знаю — подскажет диспетчер', sub: 'Подберём по весу и расстоянию от стоянки', rec: 'Подбор автокрана 25–200 т по параметрам груза' }
+      ],
+      spec: [
+        { title: 'Котлован или траншея', sub: 'Глубина до 6,6 м, слабый или тяжёлый грунт', rec: 'Гусеничный экскаватор Doosan DX 225LCA (3 машины в парке, свой трал)' },
+        { title: 'Погрузка, планировка, уборка снега', sub: 'Сыпучие в самосвалы, базы и дворы', rec: 'Фронтальный погрузчик LiuGong CLG 835H (ковш 1,8 м³, 3 т)' },
+        { title: 'Нужно звено из нескольких машин', sub: 'Долгая работа на крупном объекте', rec: 'Звено спецтехники (до 3 экскаваторов Doosan + погрузчик LiuGong)' }
+      ],
+      earth: [
+        { title: 'Котлован по ППР / вывоз грунта', sub: 'Выемка, откосы, планировка, обратная засыпка', rec: 'Земляные работы под ключ по ППР' },
+        { title: 'Демонтаж здания или фундамента', sub: 'Снос с сохранением материалов или утилизацией', rec: 'Демонтаж зданий и фундаментов под ключ' },
+        { title: 'Поставка щебня, песка или грунта', sub: 'Гранитный, доломитовый, карьерный, речной', rec: 'Поставка сыпучих материалов по Сыктывкару и Коми' }
+      ]
+    };
+
+    function getRecommendation() {
+      if (ctx) return { title: ctx.title, line: ctx.line, note: 'Посменная аренда от 1 смены (8 ч). Диспетчер проверит наличие и назовёт условия.' };
+      const list = STEP2[state.dir] || STEP2.crane;
+      const found = list.find(x => x.title === state.detail) || list[0];
+      const line = state.dir === 'earth' ? 'earth' : 'fleet';
+      return {
+        title: found.rec,
+        line,
+        note: state.dir === 'earth'
+          ? 'Расчёт объёма, выезд инженера и смета по ППР или техпаспорту объекта.'
+          : 'Посменная аренда от 1 смены (8 ч), договор с НДС или без НДС, закрывающие в ЭДО.'
+      };
+    }
+
+    function draw() {
+      const s = state.step;
+      const p1 = s > 1 ? 'done' : (s === 1 ? 'active' : '');
+      const p2 = s > 2 ? 'done' : (s === 2 ? 'active' : '');
+      const p3 = s > 3 ? 'done' : (s === 3 ? 'active' : '');
+
+      let body = '';
+      if (s === 1) {
+        body = `
+          <div class="step-meta"><span class="step-num">ШАГ 01 / 03 — НАПРАВЛЕНИЕ</span></div>
+          <div class="quiz-cards">
+            <button type="button" class="quiz-card" data-dir="crane">
+              <span class="n">01</span>
+              <div><b>Нужен автокран</b><small>Подъём, разгрузка, монтаж · 25–200 т</small></div>
+              <svg><use href="#chev"/></svg>
+            </button>
+            <button type="button" class="quiz-card" data-dir="spec">
+              <span class="n">02</span>
+              <div><b>Экскаватор или погрузчик</b><small>3 экскаватора Doosan, погрузчик LiuGong</small></div>
+              <svg><use href="#chev"/></svg>
+            </button>
+            <button type="button" class="quiz-card" data-dir="earth">
+              <span class="n">03</span>
+              <div><b>Земляные работы, сыпучие, демонтаж</b><small>Котлованы по ППР, щебень, снос зданий</small></div>
+              <svg><use href="#chev"/></svg>
+            </button>
+          </div>`;
+      } else if (s === 2) {
+        const opts = STEP2[state.dir];
+        body = `
+          <div class="step-meta">
+            <span class="step-num">ШАГ 02 / 03 — УТОЧНЯЕМ ЗАДАЧУ</span>
+            <button type="button" class="back-step" data-back>← Назад</button>
+          </div>
+          <div class="quiz-cards">
+            ${opts.map((o, i) => `
+              <button type="button" class="quiz-card" data-det="${i}">
+                <span class="n">0${i + 1}</span>
+                <div><b>${o.title}</b><small>${o.sub}</small></div>
+                <svg><use href="#chev"/></svg>
+              </button>`).join('')}
+          </div>`;
+      } else if (s === 3) {
+        const locs = ['Сыктывкар / Эжва', 'Выльгорт / пригород', 'Выезд по Коми'];
+        const whens = ['Сегодня / завтра', 'На этой неделе', 'Под проект / договор'];
+        body = `
+          <div class="step-meta">
+            <span class="step-num">ШАГ 03 / 03 — ОБЪЕКТ И СРОКИ</span>
+            <button type="button" class="back-step" data-back>← Назад</button>
+          </div>
+          <div class="group">
+            <div class="group-lbl">Где находится объект</div>
+            <div class="tiles three">
+              ${locs.map(l => `<button type="button" class="tile" data-loc="${l}" aria-pressed="${state.loc === l}"><b>${l}</b></button>`).join('')}
+            </div>
+          </div>
+          <div class="group">
+            <div class="group-lbl">Когда нужно приступить</div>
+            <div class="tiles three">
+              ${whens.map(w => `<button type="button" class="tile" data-when="${w}" aria-pressed="${state.when === w}"><b>${w}</b></button>`).join('')}
+            </div>
+          </div>
+          <div class="group">
+            <button type="button" class="btn full" data-next>Показать подбор и контакты <svg><use href="#arrow"/></svg></button>
+          </div>`;
+      } else {
+        const rec = getRecommendation();
+        const line = LINES[rec.line];
+        body = `
+          <div class="step-meta">
+            <span class="step-num">ГОТОВО — ПОДБОР ПОД ВАШУ ЗАДАЧУ</span>
+            <button type="button" class="back-step" data-reset>Начать заново</button>
+          </div>
+          ${ctxHtml(ctx)}
+          <div class="rec-box">
+            <div class="rec-tag">Подходит под задачу</div>
+            <b>${rec.title}</b>
+            <p>${rec.note}</p>
+            <div class="rec-chips">
+              <span>${state.loc}</span>
+              <span>${state.when}</span>
+              <span>${line.label}</span>
+            </div>
+          </div>
+          <form novalidate>
+            <div class="group-lbl">Оставьте телефон — диспетчер назовёт свободную смену и условия</div>
+            <div class="tel-row">
+              <input type="tel" autocomplete="tel" placeholder="+7 (912) ___-__-__" maxlength="25" required>
+              <button class="btn" type="submit">Получить подбор <svg><use href="#arrow"/></svg></button>
+            </div>
+            <label class="check" for="${uid}_ok">
+              <input type="checkbox" id="${uid}_ok">
+              <span>Даю согласие на обработку персональных данных по 152-ФЗ</span>
+            </label>
+          </form>
+          <div data-feedback></div>
+          <div class="route-note">
+            <span>Или сразу позвоните нужному диспетчеру:</span>
+            <a class="phone" href="${line.href}">${line.phone}</a>
+          </div>`;
+      }
+
+      mount.innerHTML = `
+        <div class="funnel-panel">
+          <div class="funnel-head">
+            <div>
+              <h3>Подбор техники за 3 шага</h3>
+              <p>Ответьте на 3 коротких вопроса — подскажем класс машин и передадим диспетчеру.</p>
+            </div>
+            <span class="badge">${s <= 3 ? `Шаг ${s} из 3` : 'Подбор готов'}</span>
+          </div>
+          <div class="progress"><i class="${p1}"></i><i class="${p2}"></i><i class="${p3}"></i></div>
+          ${body}
+        </div>`;
+
+      mount.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => {
+        state.dir = b.dataset.dir; state.step = 2; draw();
+      }));
+      mount.querySelectorAll('[data-det]').forEach(b => b.addEventListener('click', () => {
+        state.detail = STEP2[state.dir][+b.dataset.det].title; state.step = 3; draw();
+      }));
+      mount.querySelectorAll('[data-loc]').forEach(b => b.addEventListener('click', () => {
+        state.loc = b.dataset.loc; draw();
+      }));
+      mount.querySelectorAll('[data-when]').forEach(b => b.addEventListener('click', () => {
+        state.when = b.dataset.when; draw();
+      }));
+      mount.querySelector('[data-next]')?.addEventListener('click', () => { state.step = 4; draw(); });
+      mount.querySelector('[data-back]')?.addEventListener('click', () => { state.step = Math.max(1, state.step - 1); draw(); });
+      mount.querySelector('[data-reset]')?.addEventListener('click', () => { state.step = 1; draw(); });
+
+      const form = mount.querySelector('form');
+      if (form) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const fb = mount.querySelector('[data-feedback]');
+          const tel = form.querySelector('input[type=tel]').value;
+          const ok = form.querySelector('input[type=checkbox]').checked;
+          if (!validatePhone(tel)) {
+            fb.innerHTML = `<div class="form-err">Введите корректный номер телефона (например, +7 912 000-00-00).</div>`;
+            return;
+          }
+          if (!ok) {
+            fb.innerHTML = `<div class="form-err">Нужно отметить согласие на обработку данных (152-ФЗ).</div>`;
+            return;
+          }
+          const rec = getRecommendation();
+          const line = LINES[rec.line];
+          fb.innerHTML = `
+            <div class="dispatch-preview">
+              <div class="dp-top">Демо: вот что прилетит диспетчеру</div>
+              <dl>
+                <dt>Линия</dt><dd>${line.label} (${line.phone})</dd>
+                <dt>Подбор</dt><dd>${rec.title}</dd>
+                <dt>Задача</dt><dd>${state.detail}</dd>
+                <dt>Объект / срок</dt><dd>${state.loc} · ${state.when}</dd>
+                <dt>Телефон</dt><dd>${tel.trim()}</dd>
+              </dl>
+            </div>`;
+        });
+      }
+    }
+    draw();
+  }
+
+  /* ==================== ВАРИАНТ 3: Прямой контакт + 1 поле ==================== */
+  function renderV3(mount, ctx = null) {
+    const uid = 'v3_' + Math.random().toString(36).slice(2, 7);
+    const activeLine = ctx ? LINES[ctx.line] : null;
+
+    mount.innerHTML = `
+      <div class="funnel-panel">
+        <div class="funnel-head">
+          <div>
+            <h3>Напрямую диспетчеру</h3>
+            <p>Без анкет — звоните сразу на нужную линию или оставьте номер для обратного звонка.</p>
+          </div>
+          <span class="badge">Без анкеты</span>
+        </div>
+        ${ctxHtml(ctx)}
+        <div class="lines-2">
+          <div class="line-card" ${activeLine && ctx.line === 'earth' ? 'style="opacity:.65"' : ''}>
+            <div class="lc-tag">01 / Автокраны, спецтехника</div>
+            <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a>
+            <p>Краны 25–200 т, 3 экскаватора Doosan, погрузчик LiuGong. Аренда от 1 смены.</p>
+            <div class="lc-actions">
+              <a class="btn black" href="tel:+79128644400"><svg><use href="#call"/></svg>Позвонить</a>
+            </div>
+          </div>
+          <div class="line-card" ${activeLine && ctx.line === 'fleet' ? 'style="opacity:.65"' : ''}>
+            <div class="lc-tag">02 / Земляные работы</div>
+            <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a>
+            <p>Котлованы по ППР, демонтаж зданий и фундаментов, поставка сыпучих материалов.</p>
+            <div class="lc-actions">
+              <a class="btn black" href="tel:+79125633000"><svg><use href="#call"/></svg>Позвонить</a>
+              <a class="btn outline" href="mailto:nordtransstroy@mail.ru"><svg><use href="#mail"/></svg>Прислать ППР / ТЗ</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="callback-box">
+          <h4>Неудобно говорить? Перезвоним за 10 минут</h4>
+          <p>Ровно одно поле — никаких комментариев и лишних вопросов.</p>
+          <form novalidate>
+            <div class="tel-row">
+              <input type="tel" autocomplete="tel" placeholder="+7 (912) ___-__-__" maxlength="25" required>
+              <button class="btn" type="submit">Перезвоните мне <svg><use href="#arrow"/></svg></button>
+            </div>
+            <label class="check" for="${uid}_ok">
+              <input type="checkbox" id="${uid}_ok">
+              <span>Даю согласие на обработку персональных данных по 152-ФЗ</span>
+            </label>
+          </form>
+          <div data-feedback></div>
+        </div>
+        <div class="msgr-note">На боевом сайте сюда же можно добавить кнопки <b>Telegram / MAX</b> с предзаполненным сообщением, если мессенджеры привязаны к этим номерам.</div>
+      </div>
+    `;
+
+    const form = mount.querySelector('form');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const fb = mount.querySelector('[data-feedback]');
+      const tel = form.querySelector('input[type=tel]').value;
+      const ok = form.querySelector('input[type=checkbox]').checked;
+      if (!validatePhone(tel)) {
+        fb.innerHTML = `<div class="form-err">Введите корректный номер телефона (например, +7 912 000-00-00).</div>`;
+        return;
+      }
+      if (!ok) {
+        fb.innerHTML = `<div class="form-err">Нужно отметить согласие на обработку данных (152-ФЗ).</div>`;
+        return;
+      }
+      const line = activeLine || LINES.fleet;
+      fb.innerHTML = `
+        <div class="dispatch-preview">
+          <div class="dp-top">Демо: обратный звонок диспетчеру</div>
+          <dl>
+            <dt>Откуда нажал</dt><dd>${ctx ? ctx.title : 'Блок контактов (общий запрос)'}</dd>
+            <dt>Линия</dt><dd>${line.label} (${line.phone})</dd>
+            <dt>Телефон клиента</dt><dd>${tel.trim()}</dd>
+          </dl>
+        </div>`;
+    });
+  }
+
+  /* ==================== Переключение режимов и шторка ==================== */
+  let currentMode = 'v1';
+  const singleView = document.getElementById('single-view');
+  const compareView = document.getElementById('compare-view');
+  const singleMount = document.getElementById('single-mount');
+  const notesEl = document.getElementById('variant-notes');
+  const renderers = { v1: renderV1, v2: renderV2, v3: renderV3 };
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+    if (mode === 'all') {
+      singleView.hidden = true;
+      compareView.hidden = false;
+      renderV1(document.getElementById('compare-v1'));
+      renderV2(document.getElementById('compare-v2'));
+      renderV3(document.getElementById('compare-v3'));
+    } else {
+      compareView.hidden = true;
+      singleView.hidden = false;
+      notesEl.innerHTML = NOTES[mode];
+      renderers[mode](singleMount);
+    }
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+  const drawer = document.getElementById('demo-drawer');
+  const drawerMount = document.getElementById('drawer-mount');
+  const drawerTitle = document.getElementById('drawer-title');
+  drawer.querySelector('.close').addEventListener('click', () => drawer.close());
+  drawer.addEventListener('click', e => {
+    if (e.target !== drawer) return;
+    const r = drawer.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) drawer.close();
+  });
+
+  document.querySelectorAll('[data-open-drawer]').forEach(btn => btn.addEventListener('click', () => {
+    const mode = currentMode === 'all' ? 'v1' : currentMode;
+    const ctx = CTX_PRESETS[btn.dataset.openDrawer];
+    const modeLabel = { v1: 'Вариант 1 · Пульт', v2: 'Вариант 2 · Подбор', v3: 'Вариант 3 · Прямой контакт' }[mode];
+    drawerTitle.textContent = ctx ? `${ctx.title} (${modeLabel})` : `Заявка (${modeLabel})`;
+    renderers[mode](drawerMount, ctx);
+    drawer.showModal();
+  }));
+
+  // Поддержка ?v=v1 / ?v=v2 / ?v=v3 / ?v=all в URL
+  const param = new URLSearchParams(location.search).get('v');
+  setMode(['v1', 'v2', 'v3', 'all'].includes(param) ? param : 'v1');
+})();
+</script>
+</body>
+</html>
