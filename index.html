@@ -184,7 +184,8 @@ img.cutout{object-fit:contain;padding:4%;mix-blend-mode:multiply}
 .job li::marker{color:var(--rust)}
 .examples{background:var(--coal);color:white}
 .examples .overline,.examples .heading p,.case p{color:#c6cdd2}
-.cases{gap:24px}
+.cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cases-wide{margin-top:38px;padding-top:38px;border-top:1px solid #2d353c}
 @supports (grid-template-rows:subgrid){
   .case,.jobs:not(.contracts) .job{display:grid;grid-template-rows:subgrid;row-gap:0}
   .case{grid-row:span 4}
@@ -193,8 +194,11 @@ img.cutout{object-fit:contain;padding:4%;mix-blend-mode:multiply}
 .case .no{color:var(--signal);text-transform:none}
 .case h3{font-size:clamp(20px,1.52vw,24px);line-height:1.15}
 .case p{margin-top:10px}
-.zoom{display:block;position:relative;width:100%}
-.zoom img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:2px}
+.zoom{display:block;position:relative;width:100%;overflow:hidden;border-radius:2px;background:#0f1317;border:1px solid #2d353c}
+.zoom img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:0;transition:transform .32s ease}
+.cases-tall .zoom img{aspect-ratio:3/4;object-position:center center}
+.cases-wide .zoom img{aspect-ratio:3/2;object-position:center center}
+.zoom:is(:hover,:focus-visible) img{transform:scale(1.028)}
 .zoom svg{position:absolute;right:10px;bottom:10px;background:#141a1ed9;padding:7px;width:32px;height:32px;border-radius:2px}
 .zoom:is(:hover,:focus-visible) svg{background:var(--signal);color:var(--ink)}
 .customers{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:12px 16px;
@@ -365,7 +369,9 @@ dialog::backdrop{background:#0b0f14b8}
   .order{grid-column:3}
   .specs{grid-column:2;gap:3px 6px}
   .machine p{font-size:14px;margin-top:5px}
-  .jobs,.cases{grid-template-columns:1fr 1fr;gap:32px 24px}
+  .jobs{grid-template-columns:1fr 1fr;gap:32px 24px}
+  .cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}
+  .cases-wide{margin-top:30px;padding-top:30px}
   .contracts{display:block}
   .contracts .job+.job{border:0;border-top:1px solid var(--line)}
   .contracts .job{display:grid;grid-template-columns:30% 1fr;grid-template-rows:auto auto 1fr;column-gap:28px;align-content:start}
@@ -450,7 +456,10 @@ dialog::backdrop{background:#0b0f14b8}
   .order{grid-row:auto;grid-template-columns:1fr auto;align-items:center;gap:16px}
   .order .btn{padding-inline:13px;font-size:14px;gap:6px}
   .order .phone{font-size:15px}
-  .jobs:not(.contracts),.cases{gap:32px 16px}
+  .jobs:not(.contracts){gap:32px 16px}
+  .cases{grid-template-columns:minmax(0,1fr);gap:28px}
+  .cases-wide{margin-top:28px;padding-top:28px}
+  .case{display:flex;flex-direction:column;grid-row:auto}
   .service-lines{margin-top:18px;width:fit-content}
   .service-lines .phone{font-size:15px}
   .contracts .job{padding:20px;display:flex}
@@ -507,7 +516,9 @@ dialog::backdrop{background:#0b0f14b8}
   .details{justify-content:space-between}
   .end{row-gap:10px}
   .terms dd{margin-left:30px}
-  .job img,.zoom img{aspect-ratio:2}
+  .job img{aspect-ratio:2}
+  .cases-tall .zoom img{aspect-ratio:3/4}
+  .cases-wide .zoom img{aspect-ratio:3/2}
   .job .no,.case .no{margin-top:14px}
   .contracts .no{margin-top:0}
   .job p{margin:10px 0 14px}
@@ -906,25 +917,40 @@ dialog::backdrop{background:#0b0f14b8}
  <div class="wrap">
   <div class="heading">
     <div><div class="overline">Объекты в Коми</div><h2>Примеры работ</h2></div>
+    <p>Реальные монтажи и&nbsp;подъёмы в&nbsp;Сыктывкаре и&nbsp;по&nbsp;Республике Коми. Нажмите на&nbsp;фото, чтобы открыть в&nbsp;полном размере.</p>
   </div>
-  <div class="cases">
+  <div class="cases cases-tall">
+    <article class="case">
+      <button class="zoom" aria-label="Увеличить фото «Монтаж дымовой трубы»"><img src="img/real/example-chimney-stack.jpg" loading="lazy" alt="Монтаж дымовой трубы"><svg><use href="#expand"/></svg></button>
+      <div class="no">Zoomlion QY55V 55 т / Коми</div>
+      <h3>Монтаж дымовой трубы</h3>
+      <p>Подъём и&nbsp;установка высокой стальной трубы котельной 55-тонным краном в&nbsp;связке с&nbsp;автовышкой.</p>
+    </article>
+    <article class="case">
+      <button class="zoom" aria-label="Увеличить фото «Подъём и эвакуация спецтехники»"><img src="img/real/example-heavy-lift.jpg" loading="lazy" alt="Подъём и эвакуация спецтехники"><svg><use href="#expand"/></svg></button>
+      <div class="no">2 × Zoomlion / Сыктывкар</div>
+      <h3>Подъём и&nbsp;эвакуация спецтехники</h3>
+      <p>Сложный вертикальный подъём тяжёлой спецтехники двумя кранами Zoomlion на&nbsp;стеснённой площадке.</p>
+    </article>
+    <article class="case">
+      <button class="zoom" aria-label="Увеличить фото «Монтаж башни связи»"><img src="img/real/example-telecom-tower.jpg" loading="lazy" alt="Монтаж башни связи"><svg><use href="#expand"/></svg></button>
+      <div class="no">Zoomlion 55 т / Коми</div>
+      <h3>Монтаж башни связи</h3>
+      <p>Сборка и&nbsp;установка высокой решётчатой вышки связи на&nbsp;объекте в&nbsp;Республике Коми.</p>
+    </article>
+  </div>
+  <div class="cases cases-wide">
+    <article class="case">
+      <button class="zoom" aria-label="Увеличить фото «Строительство моста через реку»"><img src="img/real/example-bridge-river.jpg" loading="lazy" alt="Строительство моста через реку"><svg><use href="#expand"/></svg></button>
+      <div class="no">Zoomlion QY55V 55 т / Коми</div>
+      <h3>Строительство моста через&nbsp;реку</h3>
+      <p>Подача и&nbsp;монтаж железобетонных свай на&nbsp;береговой площадке в&nbsp;условиях сложного грунта.</p>
+    </article>
     <article class="case">
       <button class="zoom" aria-label="Увеличить фото «Спаренный подъём тепловоза»"><img src="img/real/example-tandem-lift.jpg" loading="lazy" alt="Спаренный подъём тепловоза"><svg><use href="#expand"/></svg></button>
       <div class="no">2 × XCMG 25&nbsp;т / Коми</div>
       <h3>Спаренный подъём тепловоза</h3>
       <p>Два автокрана синхронно подняли тепловоз и&nbsp;погрузили его на&nbsp;железнодорожную платформу.</p>
-    </article>
-    <article class="case">
-      <button class="zoom" aria-label="Увеличить фото «Монтаж на высоте 14 этажей»"><img src="img/real/example-zoomlion-55t.jpg" loading="lazy" alt="Монтаж на высоте 14 этажей"><svg><use href="#expand"/></svg></button>
-      <div class="no">Zoomlion QY55V 55 т / Сыктывкар</div>
-      <h3>Монтаж на&nbsp;высоте 14&nbsp;этажей</h3>
-      <p>Подняли и&nbsp;установили стальные секции дымоходов с&nbsp;помощью гуська.</p>
-    </article>
-    <article class="case">
-      <button class="zoom" aria-label="Увеличить фото «Монтаж на объекте»"><img src="img/real/crane-zoomlion-30t-work.jpg" loading="lazy" alt="Монтаж на объекте"><svg><use href="#expand"/></svg></button>
-      <div class="no">Zoomlion ZTC300V 30 т / Коми</div>
-      <h3>Монтаж на&nbsp;объекте</h3>
-      <p>Работа 30-тонного крана на&nbsp;площадке в&nbsp;Коми. Точная гидравлика и&nbsp;плавный ход стрелы для&nbsp;аккуратной подачи груза.</p>
     </article>
     <article class="case">
       <button class="zoom" aria-label="Увеличить фото «Доставка экскаватора тралом»"><img src="img/real/excavator-doosan-tral.jpg" loading="lazy" alt="Доставка экскаватора тралом"><svg><use href="#expand"/></svg></button>

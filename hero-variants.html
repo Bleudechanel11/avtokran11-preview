@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="theme-color" content="#181c20">
-<title>Примерка Hero (Zoomlion QY55V) — Автокран 11</title>
+<title>Примерка Hero (Zoomlion QY55V — 4 вариации) — Автокран 11</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{
@@ -80,8 +80,8 @@ a.phone:hover,.line-link:hover{color:var(--rust)}
 
 /* Диагональ повторяет наклон выносной опоры. */
 .hero{position:relative;isolation:isolate;color:#fff;background:var(--coal)}
-.stage{position:absolute;inset:0 0 0 39%;z-index:-3;background:#96abbd url(img/juicy/hero-z55-v1.jpg) var(--stage-pos, 78% center)/cover no-repeat}
-.stage video{width:100%;height:100%;object-fit:cover;object-position:var(--stage-pos, 78% center)}
+.stage{position:absolute;inset:0 0 0 39%;z-index:-3;background:#96abbd url(img/juicy/hero-z55-v4.jpg) var(--stage-pos, 84% center)/cover no-repeat}
+.stage video{width:100%;height:100%;object-fit:cover;object-position:var(--stage-pos, 84% center)}
 .hero::before,.hero::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(50% + 6vw);z-index:-2;
   clip-path:polygon(0 0,100% 0,calc(100% - 9vw) 100%,0 100%);background:var(--signal)}
 .hero::after{z-index:-1;width:calc(50% + 6vw - 9px);
@@ -184,7 +184,8 @@ img.cutout{object-fit:contain;padding:4%;mix-blend-mode:multiply}
 .job li::marker{color:var(--rust)}
 .examples{background:var(--coal);color:white}
 .examples .overline,.examples .heading p,.case p{color:#c6cdd2}
-.cases{gap:24px}
+.cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cases-wide{margin-top:38px;padding-top:38px;border-top:1px solid #2d353c}
 @supports (grid-template-rows:subgrid){
   .case,.jobs:not(.contracts) .job{display:grid;grid-template-rows:subgrid;row-gap:0}
   .case{grid-row:span 4}
@@ -193,8 +194,11 @@ img.cutout{object-fit:contain;padding:4%;mix-blend-mode:multiply}
 .case .no{color:var(--signal);text-transform:none}
 .case h3{font-size:clamp(20px,1.52vw,24px);line-height:1.15}
 .case p{margin-top:10px}
-.zoom{display:block;position:relative;width:100%}
-.zoom img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:2px}
+.zoom{display:block;position:relative;width:100%;overflow:hidden;border-radius:2px;background:#0f1317;border:1px solid #2d353c}
+.zoom img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:0;transition:transform .32s ease}
+.cases-tall .zoom img{aspect-ratio:3/4;object-position:center center}
+.cases-wide .zoom img{aspect-ratio:3/2;object-position:center center}
+.zoom:is(:hover,:focus-visible) img{transform:scale(1.028)}
 .zoom svg{position:absolute;right:10px;bottom:10px;background:#141a1ed9;padding:7px;width:32px;height:32px;border-radius:2px}
 .zoom:is(:hover,:focus-visible) svg{background:var(--signal);color:var(--ink)}
 .customers{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:12px 16px;
@@ -342,7 +346,7 @@ dialog::backdrop{background:#0b0f14b8}
   .hero::before{width:57%}
   .hero::after{width:calc(57% - 6px)}
   .stage{left:41%}
-  .stage video{object-position:var(--stage-pos-md, 75% center)}
+  .stage video{object-position:var(--stage-pos-md, 80% center)}
   .hero-body{min-height:0;padding-block:34px}
   .place{font-size:11px}
   h1{font-size:4.7vw;margin:17px 0 12px}
@@ -365,7 +369,9 @@ dialog::backdrop{background:#0b0f14b8}
   .order{grid-column:3}
   .specs{grid-column:2;gap:3px 6px}
   .machine p{font-size:14px;margin-top:5px}
-  .jobs,.cases{grid-template-columns:1fr 1fr;gap:32px 24px}
+  .jobs{grid-template-columns:1fr 1fr;gap:32px 24px}
+  .cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}
+  .cases-wide{margin-top:30px;padding-top:30px}
   .contracts{display:block}
   .contracts .job+.job{border:0;border-top:1px solid var(--line)}
   .contracts .job{display:grid;grid-template-columns:30% 1fr;grid-template-rows:auto auto 1fr;column-gap:28px;align-content:start}
@@ -450,7 +456,10 @@ dialog::backdrop{background:#0b0f14b8}
   .order{grid-row:auto;grid-template-columns:1fr auto;align-items:center;gap:16px}
   .order .btn{padding-inline:13px;font-size:14px;gap:6px}
   .order .phone{font-size:15px}
-  .jobs:not(.contracts),.cases{gap:32px 16px}
+  .jobs:not(.contracts){gap:32px 16px}
+  .cases{grid-template-columns:minmax(0,1fr);gap:28px}
+  .cases-wide{margin-top:28px;padding-top:28px}
+  .case{display:flex;flex-direction:column;grid-row:auto}
   .service-lines{margin-top:18px;width:fit-content}
   .service-lines .phone{font-size:15px}
   .contracts .job{padding:20px;display:flex}
@@ -507,7 +516,9 @@ dialog::backdrop{background:#0b0f14b8}
   .details{justify-content:space-between}
   .end{row-gap:10px}
   .terms dd{margin-left:30px}
-  .job img,.zoom img{aspect-ratio:2}
+  .job img{aspect-ratio:2}
+  .cases-tall .zoom img{aspect-ratio:3/4}
+  .cases-wide .zoom img{aspect-ratio:3/2}
   .job .no,.case .no{margin-top:14px}
   .contracts .no{margin-top:0}
   .job p{margin:10px 0 14px}
@@ -577,39 +588,39 @@ dialog::backdrop{background:#0b0f14b8}
   .bar .brand:before{width:calc(50vw + 51px)}
 }
 
-/* Панель примерки 3 вариаций Hero */
+/* Панель примерки 4 вариаций Hero */
 .vbar{background:#181d22;color:#fff;border-top:1px solid #2d353d;border-bottom:3px solid var(--signal);padding:16px 0 18px}
 .vbar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .vbar-tag{display:inline-flex;align-items:center;gap:10px;font:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d6dde2}
 .vbar-tag:before{content:"";width:18px;height:10px;background:repeating-linear-gradient(90deg,var(--signal) 0 4px,transparent 4px 7px);transform:skewX(-14.65deg)}
 .vbar-back{font:600 13px/1.3 Onest,sans-serif;color:#b8c3cb;padding:6px 10px;border-radius:2px;border:1px solid #38424b;transition:border-color .16s,color .16s}
 .vbar-back:hover{color:#fff;border-color:var(--signal)}
-.vbar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.vbtn{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:12px;padding:8px 12px 8px 8px;
+.vbar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vbtn{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:10px;padding:8px 10px 8px 8px;
   text-align:left;background:#232a31;border:1px solid #353f49;border-radius:3px;color:#dbe2e7;
   transition:background .15s,border-color .15s,color .15s}
 .vbtn:hover{background:#2a333c;border-color:#596673;color:#fff}
 .vbtn[aria-pressed=true]{background:#2b231d;border-color:var(--signal);box-shadow:inset 3px 0 0 var(--signal);color:#fff}
-.vbtn img{width:88px;aspect-ratio:16/9;object-fit:cover;border-radius:2px;background:#111}
+.vbtn img{width:76px;aspect-ratio:16/9;object-fit:cover;border-radius:2px;background:#111}
 .vbtn-meta{min-width:0;display:grid;gap:2px}
-.vbtn-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font:var(--mono);font-size:11px;color:#ff9b57;letter-spacing:.04em}
+.vbtn-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font:var(--mono);font-size:10px;color:#ff9b57;letter-spacing:.04em}
 .vbtn[aria-pressed=false] .vbtn-top{color:#9ca8b2}
 .vbtn-size{color:#9ca8b2;font-weight:500}
-.vbtn strong{font:700 15px/1.2 Onest,sans-serif;letter-spacing:-.02em;color:#fff}
-.vbtn span.vbtn-desc{font-size:12px;line-height:1.3;color:#b5c0c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:960px){
+.vbtn strong{font:700 14px/1.2 Onest,sans-serif;letter-spacing:-.02em;color:#fff}
+.vbtn span.vbtn-desc{font-size:11px;line-height:1.3;color:#b5c0c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1180px){
+  .vbar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
   .vbar{padding:12px 0 14px}
   .vbar-head{margin-bottom:8px;gap:8px}
   .vbar-tag{font-size:10px}
   .vbar-back{font-size:12px;padding:4px 8px}
-  .vbar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .vbtn{grid-template-columns:1fr;gap:6px;padding:6px;align-content:start}
-  .vbtn img{width:100%;aspect-ratio:16/9}
-  .vbtn-top{font-size:10px}
-  .vbtn-size{display:none}
+  .vbar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .vbtn{grid-template-columns:56px minmax(0,1fr);gap:8px;padding:6px}
+  .vbtn img{width:56px}
+  .vbtn-size,.vbtn span.vbtn-desc{display:none}
   .vbtn strong{font-size:12px;line-height:1.18}
-  .vbtn span.vbtn-desc{display:none}
-  .vbtn[aria-pressed=true]{box-shadow:inset 0 3px 0 var(--signal)}
 }
 
 </style>
@@ -673,7 +684,7 @@ dialog::backdrop{background:#0b0f14b8}
 <main>
 <section class="hero" aria-labelledby="headline">
   <div class="stage" id="hero-stage">
-    <video id="hero-video" muted loop playsinline preload="auto" poster="img/juicy/hero-z55-v1.jpg" src="video/hero-z55-v1.mp4" aria-label="Автокран Zoomlion QY55V (55 т) в работе на объекте в Республике Коми."></video>
+    <video id="hero-video" muted loop playsinline preload="auto" poster="img/juicy/hero-z55-v4.jpg" src="video/hero-z55-v4.mp4" aria-label="Автокран Zoomlion QY55V (55 т) на строительстве моста через реку в Республике Коми."></video>
   </div>
   <div class="wrap hero-body">
     <p class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Сыктывкар и&nbsp;Республика Коми</p>
@@ -693,35 +704,43 @@ dialog::backdrop{background:#0b0f14b8}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="play" d="M6 3v18l15-9z"/></svg>
   </button>
 </section>
-<nav class="vbar" aria-label="Примерка 3 вариаций главного экрана с Zoomlion QY55V">
+<nav class="vbar" aria-label="Примерка вариаций главного экрана с Zoomlion QY55V">
   <div class="wrap">
     <div class="vbar-head">
-      <span class="vbar-tag">Примерка Hero · Zoomlion QY55V (55 т) · 3 живые вариации</span>
+      <span class="vbar-tag">Примерка Hero · Zoomlion QY55V (55 т) · 4 живые вариации</span>
       <a class="vbar-back" href="./">← На основной стенд</a>
     </div>
     <div class="vbar-grid" role="group" aria-label="Вариации фона главного экрана">
-      <button type="button" class="vbtn" data-hero-var="1" aria-pressed="true">
-        <img src="img/juicy/hero-z55-v1.jpg" alt="Вариация 1: проммонтаж в Коми">
+      <button type="button" class="vbtn" data-hero-var="4" aria-pressed="true">
+        <img src="img/juicy/hero-z55-v4.jpg" alt="Вариация 4: мост у реки (реальное фото)">
         <span class="vbtn-meta">
-          <span class="vbtn-top"><span>ВАРИАЦИЯ 01</span><span class="vbtn-size">MP4 · 894 КБ</span></span>
-          <strong>Проммонтаж в Коми</strong>
-          <span class="vbtn-desc">День · стальная балка · лес на фоне</span>
+          <span class="vbtn-top"><span>НОВОЕ · 04</span><span class="vbtn-size">1204 КБ</span></span>
+          <strong>Мост у реки (Коми)</strong>
+          <span class="vbtn-desc">Доработка реального фото · грязь и сваи</span>
         </span>
       </button>
       <button type="button" class="vbtn" data-hero-var="2" aria-pressed="false">
         <img src="img/juicy/hero-z55-v2.jpg" alt="Вариация 2: город и высотка">
         <span class="vbtn-meta">
-          <span class="vbtn-top"><span>ВАРИАЦИЯ 02</span><span class="vbtn-size">MP4 · 676 КБ</span></span>
+          <span class="vbtn-top"><span>ТЕКУЩИЙ · 02</span><span class="vbtn-size">676 КБ</span></span>
           <strong>Город и высотка</strong>
-          <span class="vbtn-desc">Ясное утро · жилой квартал · подъём блока</span>
+          <span class="vbtn-desc">Ясное утро · жилой квартал</span>
+        </span>
+      </button>
+      <button type="button" class="vbtn" data-hero-var="1" aria-pressed="false">
+        <img src="img/juicy/hero-z55-v1.jpg" alt="Вариация 1: проммонтаж в Коми">
+        <span class="vbtn-meta">
+          <span class="vbtn-top"><span>ВАРИАЦИЯ 01</span><span class="vbtn-size">894 КБ</span></span>
+          <strong>Проммонтаж в Коми</strong>
+          <span class="vbtn-desc">День · стальная балка · лес</span>
         </span>
       </button>
       <button type="button" class="vbtn" data-hero-var="3" aria-pressed="false">
         <img src="img/juicy/hero-z55-v3.jpg" alt="Вариация 3: северная зима">
         <span class="vbtn-meta">
-          <span class="vbtn-top"><span>ВАРИАЦИЯ 03</span><span class="vbtn-size">MP4 · 622 КБ</span></span>
+          <span class="vbtn-top"><span>ВАРИАЦИЯ 03</span><span class="vbtn-size">622 КБ</span></span>
           <strong>Северная зима</strong>
-          <span class="vbtn-desc">Морозный день · ж/б балка · снег и тайга</span>
+          <span class="vbtn-desc">Мороз · ж/б балка · снег</span>
         </span>
       </button>
     </div>
@@ -974,25 +993,40 @@ dialog::backdrop{background:#0b0f14b8}
  <div class="wrap">
   <div class="heading">
     <div><div class="overline">Объекты в Коми</div><h2>Примеры работ</h2></div>
+    <p>Реальные монтажи и&nbsp;подъёмы в&nbsp;Сыктывкаре и&nbsp;по&nbsp;Республике Коми. Нажмите на&nbsp;фото, чтобы открыть в&nbsp;полном размере.</p>
   </div>
-  <div class="cases">
+  <div class="cases cases-tall">
+    <article class="case">
+      <button class="zoom" aria-label="Увеличить фото «Монтаж дымовой трубы»"><img src="img/real/example-chimney-stack.jpg" loading="lazy" alt="Монтаж дымовой трубы"><svg><use href="#expand"/></svg></button>
+      <div class="no">Zoomlion QY55V 55 т / Коми</div>
+      <h3>Монтаж дымовой трубы</h3>
+      <p>Подъём и&nbsp;установка высокой стальной трубы котельной 55-тонным краном в&nbsp;связке с&nbsp;автовышкой.</p>
+    </article>
+    <article class="case">
+      <button class="zoom" aria-label="Увеличить фото «Подъём и эвакуация спецтехники»"><img src="img/real/example-heavy-lift.jpg" loading="lazy" alt="Подъём и эвакуация спецтехники"><svg><use href="#expand"/></svg></button>
+      <div class="no">2 × Zoomlion / Сыктывкар</div>
+      <h3>Подъём и&nbsp;эвакуация спецтехники</h3>
+      <p>Сложный вертикальный подъём тяжёлой спецтехники двумя кранами Zoomlion на&nbsp;стеснённой площадке.</p>
+    </article>
+    <article class="case">
+      <button class="zoom" aria-label="Увеличить фото «Монтаж башни связи»"><img src="img/real/example-telecom-tower.jpg" loading="lazy" alt="Монтаж башни связи"><svg><use href="#expand"/></svg></button>
+      <div class="no">Zoomlion 55 т / Коми</div>
+      <h3>Монтаж башни связи</h3>
+      <p>Сборка и&nbsp;установка высокой решётчатой вышки связи на&nbsp;объекте в&nbsp;Республике Коми.</p>
+    </article>
+  </div>
+  <div class="cases cases-wide">
+    <article class="case">
+      <button class="zoom" aria-label="Увеличить фото «Строительство моста через реку»"><img src="img/real/example-bridge-river.jpg" loading="lazy" alt="Строительство моста через реку"><svg><use href="#expand"/></svg></button>
+      <div class="no">Zoomlion QY55V 55 т / Коми</div>
+      <h3>Строительство моста через&nbsp;реку</h3>
+      <p>Подача и&nbsp;монтаж железобетонных свай на&nbsp;береговой площадке в&nbsp;условиях сложного грунта.</p>
+    </article>
     <article class="case">
       <button class="zoom" aria-label="Увеличить фото «Спаренный подъём тепловоза»"><img src="img/real/example-tandem-lift.jpg" loading="lazy" alt="Спаренный подъём тепловоза"><svg><use href="#expand"/></svg></button>
       <div class="no">2 × XCMG 25&nbsp;т / Коми</div>
       <h3>Спаренный подъём тепловоза</h3>
       <p>Два автокрана синхронно подняли тепловоз и&nbsp;погрузили его на&nbsp;железнодорожную платформу.</p>
-    </article>
-    <article class="case">
-      <button class="zoom" aria-label="Увеличить фото «Монтаж на высоте 14 этажей»"><img src="img/real/example-zoomlion-55t.jpg" loading="lazy" alt="Монтаж на высоте 14 этажей"><svg><use href="#expand"/></svg></button>
-      <div class="no">Zoomlion QY55V 55 т / Сыктывкар</div>
-      <h3>Монтаж на&nbsp;высоте 14&nbsp;этажей</h3>
-      <p>Подняли и&nbsp;установили стальные секции дымоходов с&nbsp;помощью гуська.</p>
-    </article>
-    <article class="case">
-      <button class="zoom" aria-label="Увеличить фото «Монтаж на объекте»"><img src="img/real/crane-zoomlion-30t-work.jpg" loading="lazy" alt="Монтаж на объекте"><svg><use href="#expand"/></svg></button>
-      <div class="no">Zoomlion ZTC300V 30 т / Коми</div>
-      <h3>Монтаж на&nbsp;объекте</h3>
-      <p>Работа 30-тонного крана на&nbsp;площадке в&nbsp;Коми. Точная гидравлика и&nbsp;плавный ход стрелы для&nbsp;аккуратной подачи груза.</p>
     </article>
     <article class="case">
       <button class="zoom" aria-label="Увеличить фото «Доставка экскаватора тралом»"><img src="img/real/excavator-doosan-tral.jpg" loading="lazy" alt="Доставка экскаватора тралом"><svg><use href="#expand"/></svg></button>
@@ -1116,7 +1150,7 @@ dialog::backdrop{background:#0b0f14b8}
   </div>
   <div class="inside">
     <div class="selection" hidden>
-      <img src="img/juicy/hero-crane-natural.jpg" alt="">
+      <img src="img/juicy/hero-zoomlion-55t.jpg" alt="">
       <b></b>
       <button type="button" aria-controls="dr-need-group">Изменить</button>
     </div>
@@ -1224,32 +1258,15 @@ dialog::backdrop{background:#0b0f14b8}
   }
   const stage = document.querySelector('#hero-stage');
   const heroVars = {
-    '1': {
-      video: 'video/hero-z55-v1.mp4',
-      poster: 'img/juicy/hero-z55-v1.jpg',
-      pos: '72% center',
-      posMd: '68% center',
-      label: 'Автокран Zoomlion QY55V (55 т) поднимает стальную балку на промплощадке в Коми.'
-    },
-    '2': {
-      video: 'video/hero-z55-v2.mp4',
-      poster: 'img/juicy/hero-z55-v2.jpg',
-      pos: '70% center',
-      posMd: '66% center',
-      label: 'Автокран Zoomlion QY55V (55 т) подаёт блок оборудования на строящуюся высотку.'
-    },
-    '3': {
-      video: 'video/hero-z55-v3.mp4',
-      poster: 'img/juicy/hero-z55-v3.jpg',
-      pos: '78% center',
-      posMd: '74% center',
-      label: 'Автокран Zoomlion QY55V (55 т) монтирует железобетонную балку на зимнем объекте в Коми.'
-    }
+    '1': { video: 'video/hero-z55-v1.mp4', poster: 'img/juicy/hero-z55-v1.jpg', pos: '72% center', posMd: '68% center', label: 'Zoomlion QY55V на проммонтаже в Коми.' },
+    '2': { video: 'video/hero-z55-v2.mp4', poster: 'img/juicy/hero-z55-v2.jpg', pos: '70% center', posMd: '66% center', label: 'Zoomlion QY55V на городской стройке.' },
+    '3': { video: 'video/hero-z55-v3.mp4', poster: 'img/juicy/hero-z55-v3.jpg', pos: '78% center', posMd: '74% center', label: 'Zoomlion QY55V зимой на объекте в Коми.' },
+    '4': { video: 'video/hero-z55-v4.mp4', poster: 'img/juicy/hero-z55-v4.jpg', pos: '86% center', posMd: '82% center', label: 'Zoomlion QY55V на строительстве моста через реку в Коми.' }
   };
   let userPaused = false;
   const varButtons = document.querySelectorAll('[data-hero-var]');
   function setHeroVariant(id, syncUrl = true) {
-    const key = heroVars[String(id)] ? String(id) : '1';
+    const key = heroVars[String(id)] ? String(id) : '4';
     const item = heroVars[key];
     varButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.heroVar === key)));
     stage.style.setProperty('--stage-pos', item.pos);
@@ -1257,8 +1274,7 @@ dialog::backdrop{background:#0b0f14b8}
     stage.style.backgroundImage = `url(${item.poster})`;
     video.poster = item.poster;
     video.setAttribute('aria-label', item.label);
-    const sameSrc = video.getAttribute('src') === item.video;
-    if (!sameSrc) {
+    if (video.getAttribute('src') !== item.video) {
       video.src = item.video;
       video.load();
     }
@@ -1278,7 +1294,6 @@ dialog::backdrop{background:#0b0f14b8}
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (heroVars[e.key]) setHeroVariant(e.key, true);
   });
-
   video.addEventListener('play', updatePlayback);
   video.addEventListener('pause', updatePlayback);
   video.addEventListener('error', () => { toggle.hidden = true; });
@@ -1287,7 +1302,7 @@ dialog::backdrop{background:#0b0f14b8}
     else { userPaused = true; video.pause(); }
   });
   motion.addEventListener('change', () => { if (motion.matches) video.pause(); });
-  const initVar = new URLSearchParams(location.search).get('v') || '1';
+  const initVar = new URLSearchParams(location.search).get('v') || '4';
   setHeroVariant(initVar, false);
 
   const filters = document.querySelectorAll('[data-filter]');
