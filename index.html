@@ -280,6 +280,7 @@ footer{background:#f6f8f9;font-size:14px;color:var(--muted)}
 .details span{white-space:nowrap}
 .end img{width:72px;height:auto;mix-blend-mode:multiply}
 .end p{font-size:13px}
+.end p+p{margin-top:4px}
 .end aside{display:grid;justify-items:start}
 dialog{max-width:100%;border:0;padding:0;max-height:96vh;max-height:96dvh;color:var(--ink);overscroll-behavior:contain}
 dialog::backdrop{background:#0b0f14b8}
@@ -303,9 +304,11 @@ dialog::backdrop{background:#0b0f14b8}
 #dispatch{margin-top:20px;padding-top:18px;border-top:1px solid #cdd5da}
 #dispatch .summary{padding:0;gap:4px 12px;flex-wrap:wrap;font-size:14px}
 #dispatch .phone,.inside .summary .phone{font-size:21px}
-.legal{width:580px}
-.legal .inside{font-size:15px}
-.legal p+p{margin-top:14px}
+.legal{width:640px}
+.legal .inside{font-size:14.5px;line-height:1.55}
+.legal h3{font-size:16px;margin:16px 0 6px;letter-spacing:-.02em}
+.legal ul{padding-left:18px;margin:6px 0 12px;display:grid;gap:4px}
+.legal p+p{margin-top:12px}
 .legal .legal-links{display:grid;justify-items:start;margin:6px 0 12px}
 .legal-links a{display:flex;align-items:center}
 #navigation a{padding:15px 0;display:flex;justify-content:space-between;font-weight:600}
@@ -653,7 +656,7 @@ dialog::backdrop{background:#0b0f14b8}
   <div class="wrap hero-body">
     <p class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Сыктывкар и&nbsp;Республика Коми</p>
     <h1 id="headline">Аренда автокранов<br>и спецтехники</h1>
-    <p class="lead">Свой парк с&nbsp;2013&nbsp;года. Подаём краны <span class="measure">25–30&nbsp;т</span> по&nbsp;Сыктывкару и&nbsp;Эжве в&nbsp;день звонка.</p>
+    <p class="lead">Свой парк с&nbsp;2013&nbsp;года. Подаём свободные краны <span class="measure">25–30&nbsp;т</span> по&nbsp;Сыктывкару и&nbsp;Эжве в&nbsp;день звонка.</p>
     <div class="figures">
       <div><b>25–200 т</b><span>Грузоподъёмность</span></div>
       <div><b>21–95 м</b><span>Длина стрелы</span></div>
@@ -681,9 +684,9 @@ dialog::backdrop{background:#0b0f14b8}
     <div><dt><svg><use href="#clock"/></svg>Минимальный заказ</dt>
       <dd>Вся техника сдаётся <b>посменно — от&nbsp;1&nbsp;смены (8&nbsp;ч)</b>, почасовой аренды нет. Для&nbsp;крупных объектов и&nbsp;вахты работаем по&nbsp;договору.</dd></div>
     <div><dt><svg><use href="#truck"/></svg>Подача техники</dt>
-      <dd>Краны <span class="measure">25–30&nbsp;т</span> подаём <b>в&nbsp;день звонка</b> по&nbsp;Сыктывкару и&nbsp;Эжве. Для&nbsp;<span class="measure">50–200&nbsp;т</span> заранее согласуем маршрут и&nbsp;разрешение на&nbsp;КТГ.</dd></div>
+      <dd>Свободные краны <span class="measure">25–30&nbsp;т</span> подаём <b>в&nbsp;день звонка</b> по&nbsp;Сыктывкару и&nbsp;Эжве. Для&nbsp;<span class="measure">50–200&nbsp;т</span> заранее согласуем маршрут и&nbsp;разрешение на&nbsp;КТГ.</dd></div>
     <div><dt><svg><use href="#docs"/></svg>Оплата и&nbsp;документы</dt>
-      <dd>Работаем по&nbsp;договору, по&nbsp;безналичному расчёту <b>с&nbsp;НДС и&nbsp;без&nbsp;НДС</b>. Закрывающие документы в&nbsp;ЭДО. ЧТО и&nbsp;ПТО по&nbsp;ФНП №&nbsp;461.</dd></div>
+      <dd>Работаем по&nbsp;договору и&nbsp;<b>безналичному расчёту</b> (условия по&nbsp;НДС уточняйте при&nbsp;расчёте заявки). Закрывающие документы в&nbsp;ЭДО. Паспорта ПС с&nbsp;действующими ЧТО/ПТО по&nbsp;ФНП №&nbsp;461.</dd></div>
     <div><dt><svg><use href="#pin"/></svg>Выезд по&nbsp;всей Коми</dt>
       <dd>Сыктывкар, Эжва, Выльгорт, Ухта, Сосногорск, Усинск и&nbsp;Печора. Для&nbsp;доставки техники есть <b>собственный низкорамный трал</b>.</dd></div>
   </dl>
@@ -703,7 +706,7 @@ dialog::backdrop{background:#0b0f14b8}
   </div>
   <div id="machines">
     <article class="machine" data-cat="crane">
-      <img src="img/real/crane-ural-25t.jpg" alt="Урал Челябинец 25 т" loading="lazy">
+      <img src="img/real/crane-ural-25t.jpg?v=2" alt="Урал Челябинец 25 т" loading="lazy">
       <div><h3>Урал Челябинец 25&nbsp;т</h3><p>Разгрузка и&nbsp;монтаж срубов и&nbsp;плит за&nbsp;городом, на&nbsp;бездорожье и&nbsp;мягком грунте.</p></div>
       <dl class="specs">
         <dt>Грузоподъёмность</dt><dd>25&nbsp;т</dd>
@@ -773,7 +776,7 @@ dialog::backdrop{background:#0b0f14b8}
       </div>
     </article>
     <article class="machine" data-cat="crane">
-      <img src="img/crane-liebherr-90t.jpg" alt="Liebherr LTM 1090" loading="lazy">
+      <img src="img/crane-liebherr-90t.jpg?v=2" alt="Liebherr LTM 1090" loading="lazy">
       <div><h3>Liebherr LTM 1090</h3><p>Промышленный монтаж на&nbsp;крупных стройках и&nbsp;объектах энергетики по&nbsp;всей Коми.</p></div>
       <dl class="specs">
         <dt>Грузоподъёмность</dt><dd>90&nbsp;т</dd>
@@ -787,7 +790,7 @@ dialog::backdrop{background:#0b0f14b8}
       </div>
     </article>
     <article class="machine" data-cat="crane">
-      <img src="img/crane-liebherr-160t.jpg" alt="Liebherr LTM 1160-5.1" loading="lazy">
+      <img src="img/crane-liebherr-160t.jpg?v=2" alt="Liebherr LTM 1160-5.1" loading="lazy">
       <div><h3>Liebherr LTM 1160-5.1</h3><p>Сборка башенных кранов, высотный монтаж на&nbsp;ТЭЦ и&nbsp;в&nbsp;промышленных цехах.</p></div>
       <dl class="specs">
         <dt>Грузоподъёмность</dt><dd>160&nbsp;т</dd>
@@ -801,7 +804,7 @@ dialog::backdrop{background:#0b0f14b8}
       </div>
     </article>
     <article class="machine" data-cat="crane">
-      <img src="img/crane-liebherr-200t.jpg" alt="Liebherr LTM 1200-5.1" loading="lazy">
+      <img src="img/crane-liebherr-200t.jpg?v=2" alt="Liebherr LTM 1200-5.1" loading="lazy">
       <div><h3>Liebherr LTM 1200-5.1</h3><p>Подъём тяжёлого оборудования, мостовых пролётов и&nbsp;строительных модулей по&nbsp;всей республике.</p></div>
       <dl class="specs">
         <dt>Грузоподъёмность</dt><dd>200&nbsp;т</dd>
@@ -955,7 +958,7 @@ dialog::backdrop{background:#0b0f14b8}
     </article>
   </div>
   <div class="customers">
-    <span>Опыт работы на объектах</span><span>Площадка АО «СЛПК»</span><span>ТРЕСТ-22</span>
+    <span>Опыт работы на строительных и&nbsp;подрядных площадках</span><span>Площадка АО «СЛПК»</span><span>ТРЕСТ-22</span>
     <span>ГСК «Реформа»</span><span>ЗАО «Трест СЗЭМ»</span><span>ООО «ТетраСтройКоми»</span><span>ООО «КС Альфа»</span>
   </div>
  </div>
@@ -975,8 +978,8 @@ dialog::backdrop{background:#0b0f14b8}
       <h3>Что назвать диспетчеру</h3>
       <p>Вес и&nbsp;габариты груза, расстояние от&nbsp;стоянки крана до&nbsp;места монтажа, адрес объекта и&nbsp;желаемую дату.</p>
       <h3>Для&nbsp;юрлиц и&nbsp;ИП</h3>
-      <p>Договор с&nbsp;НДС или без&nbsp;НДС, ЭДО, путевые листы, удостоверения машинистов и&nbsp;документы о&nbsp;ЧТО и&nbsp;ПТО.</p>
-      <a class="line-link" href="https://yandex.ru/maps/?text=Сыктывкар%20НордТрансСтрой" target="_blank" rel="noopener noreferrer"><svg><use href="#pin"/></svg>Открыть в Яндекс.Картах <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p>Договор, безналичный расчёт (условия по&nbsp;НДС уточняйте при&nbsp;расчёте заявки), ЭДО, паспорта ПС с&nbsp;действующими ЧТО/ПТО по&nbsp;ФНП №&nbsp;461, путевые листы и&nbsp;удостоверения машинистов.</p>
+      <a class="line-link" href="https://yandex.ru/maps/?text=167000%2C%20%D0%A1%D1%8B%D0%BA%D1%82%D1%8B%D0%B2%D0%BA%D0%B0%D1%80%2C%20%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80-%D0%BA%D1%82%2C%20131%2F4" target="_blank" rel="noopener noreferrer"><svg><use href="#pin"/></svg>Открыть в Яндекс.Картах <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </div>
   <div class="panel">
@@ -1010,10 +1013,10 @@ dialog::backdrop{background:#0b0f14b8}
         </div>
       </div>
       <div class="check">
-        <label for="main-agree"><input type="checkbox" required id="main-agree" aria-describedby="main-result">Согласен на&nbsp;обработку персональных данных</label>
+        <label for="main-agree"><input type="checkbox" required id="main-agree" aria-describedby="main-result">Даю ООО&nbsp;«НордТрансСтрой» согласие на&nbsp;обработку персональных данных</label>
         <div class="check-links">
-          <button type="button" data-open="consent">Согласие (152‑ФЗ)</button>
-          <button type="button" data-open="privacy">Политика обработки</button>
+          <button type="button" data-open="consent">Текст согласия (152‑ФЗ)</button>
+          <button type="button" data-open="privacy">Политика обработки ПДн</button>
         </div>
       </div>
       <output id="main-result" role="status"></output>
@@ -1026,10 +1029,11 @@ dialog::backdrop{background:#0b0f14b8}
     <a href="#top" aria-label="В начало страницы"><img src="img/logo-nts.png" width="76" height="77" loading="lazy" alt="НордТрансСтрой"></a>
     <div class="legal-id"><b>ООО «НордТрансСтрой» (Автокран&nbsp;11)</b>
       <div class="details">
-        <span>ИНН 1101146209</span><span>ОГРН 1131101008477</span>
+        <span>ИНН 1101146209</span><span>КПП 110101001</span><span>ОГРН 1131101008477</span>
         <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a><span>© 2013–2026</span>
       </div>
-      <p>Информация носит справочный характер и&nbsp;не&nbsp;является публичной офертой (ст. 437 ГК РФ).</p>
+      <p>Юридический адрес: 167000, Республика Коми, г.&nbsp;Сыктывкар, Октябрьский пр-кт, стр.&nbsp;131/4, офис&nbsp;413.</p>
+      <p>«Автокран 11» — коммерческое обозначение ООО «НордТрансСтрой». Информация носит справочный характер и&nbsp;не&nbsp;является публичной офертой (п.&nbsp;1 ст.&nbsp;437 ГК&nbsp;РФ).</p>
     </div>
     <aside><button data-open="privacy">Политика обработки персональных данных</button>
       <button data-open="consent">Согласие на обработку данных (152-ФЗ)</button></aside>
@@ -1102,10 +1106,10 @@ dialog::backdrop{background:#0b0f14b8}
         </div>
       </div>
       <div class="check">
-        <label for="dr-agree"><input type="checkbox" required id="dr-agree" aria-describedby="dr-result">Согласен на&nbsp;обработку персональных данных</label>
+        <label for="dr-agree"><input type="checkbox" required id="dr-agree" aria-describedby="dr-result">Даю ООО&nbsp;«НордТрансСтрой» согласие на&nbsp;обработку персональных данных</label>
         <div class="check-links">
-          <button type="button" data-open="consent">Согласие (152‑ФЗ)</button>
-          <button type="button" data-open="privacy">Политика обработки</button>
+          <button type="button" data-open="consent">Текст согласия (152‑ФЗ)</button>
+          <button type="button" data-open="privacy">Политика обработки ПДн</button>
         </div>
       </div>
       <output id="dr-result" role="status"></output>
@@ -1119,15 +1123,15 @@ dialog::backdrop{background:#0b0f14b8}
     <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
   </div>
   <div class="inside">
-    <p>ООО&nbsp;«НордТрансСтрой» обрабатывает данные заявок на&nbsp;сайте avtokran11.ru для&nbsp;обратной связи, подбора техники и&nbsp;согласования условий работы в&nbsp;соответствии с&nbsp;Федеральным законом №&nbsp;152‑ФЗ «О&nbsp;персональных данных».</p>
-    <p>Данные заявки включают телефон и&nbsp;выбранные параметры заказа (техника или вид работ, желаемый срок). Данные не&nbsp;передаются третьим лицам в&nbsp;рекламных целях.</p>
-    <p>Чтобы уточнить или удалить данные, напишите нам или позвоните диспетчеру.</p>
+    <p>ООО&nbsp;«НордТрансСтрой» (ИНН&nbsp;1101146209, КПП&nbsp;110101001, ОГРН&nbsp;1131101008477, 167000, Республика Коми, г.&nbsp;Сыктывкар, Октябрьский пр-кт, стр.&nbsp;131/4, офис&nbsp;413) обрабатывает данные заявок на&nbsp;сайте avtokran11.ru в&nbsp;соответствии с&nbsp;152&#8209;ФЗ (редакция&nbsp;2026-12-22).</p>
+    <p>Обрабатываются телефон, выбранные параметры заказа и&nbsp;технические сведения фиксации согласия (дата, время, URL, IP-адрес). Хранение и&nbsp;доставка уведомлений выполняются на&nbsp;территории РФ (ООО&nbsp;«Спринтхост.ру», ИНН&nbsp;7842349892; ООО&nbsp;«ВК» / Mail.ru, ИНН&nbsp;7743001840); трансграничная передача персональных данных не&nbsp;осуществляется. Аналитика ООО&nbsp;«ЯНДЕКС» (ИНН&nbsp;7736207543) включается на&nbsp;боевом сайте только после согласия в&nbsp;cookie-баннере.</p>
+    <p>Несостоявшиеся заявки хранятся не&nbsp;более 12&nbsp;месяцев. Ответ на&nbsp;запрос субъекта — до&nbsp;10&nbsp;рабочих дней (ч.&nbsp;1 ст.&nbsp;20 152&#8209;ФЗ), уничтожение при&nbsp;отзыве согласия — до&nbsp;30&nbsp;календарных дней с&nbsp;актом по&nbsp;Приказу РКН №&nbsp;179.</p>
     <div class="legal-links">
       <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a>
       <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a>
       <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a>
     </div>
-    <p>В&nbsp;этом макете поля проверяются на&nbsp;устройстве. Заявки не&nbsp;отправляются.</p>
+    <p>В&nbsp;этом превью-макете поля проверяются на&nbsp;устройстве, заявки не&nbsp;отправляются.</p>
   </div>
 </dialog>
 <dialog class="legal" id="consent" aria-labelledby="consent-title">
@@ -1136,15 +1140,22 @@ dialog::backdrop{background:#0b0f14b8}
     <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
   </div>
   <div class="inside">
-    <p>Я даю ООО&nbsp;«НордТрансСтрой» (ИНН 1101146209) согласие на&nbsp;обработку моего телефона и&nbsp;выбранных параметров заказа в&nbsp;соответствии с&nbsp;152-ФЗ.</p>
-    <p>Цель обработки данных — ответить на&nbsp;заявку, подобрать технику и&nbsp;согласовать условия работ. Согласие распространяется на&nbsp;сбор, запись, хранение, уточнение, использование и&nbsp;удаление этих данных.</p>
-    <p>Согласие действует до&nbsp;выполнения цели обработки или отзыва. Для&nbsp;отзыва напишите нам или позвоните диспетчеру.</p>
-    <div class="legal-links">
-      <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a>
-      <a class="phone" href="tel:+79128644400">+7 (912) 864-44-00</a>
-      <a class="phone" href="tel:+79125633000">+7 (912) 56-33-000</a>
-    </div>
-    <p>В&nbsp;этом макете данные не&nbsp;передаются.</p>
+    <p>Настоящим, проставляя отметку (чекбокс) в&nbsp;форме заявки на&nbsp;сайте <strong>avtokran11.ru</strong> и&nbsp;нажимая кнопку «Заявка», я&nbsp;свободно, своей волей и&nbsp;в&nbsp;своём интересе даю согласие <strong>ООО&nbsp;«НордТрансСтрой»</strong> (ИНН&nbsp;1101146209, КПП&nbsp;110101001, ОГРН&nbsp;1131101008477, юридический адрес: 167000, Республика Коми, г.&nbsp;Сыктывкар, Октябрьский пр-кт, стр.&nbsp;131/4, офис&nbsp;413) на&nbsp;обработку моих персональных данных в&nbsp;соответствии с&nbsp;Федеральным законом от&nbsp;27.07.2006 №&nbsp;152&#8209;ФЗ «О&nbsp;персональных данных» (редакция&nbsp;2026-12-22).</p>
+    <h3>Перечень персональных данных</h3>
+    <ul>
+      <li>номер контактного телефона;</li>
+      <li>выбранные в&nbsp;форме параметры заказа (тип техники или вида работ, желаемый срок подачи);</li>
+      <li>технические сведения фиксации факта согласия (дата, время, URL страницы, IP-адрес отправителя, редакция согласия).</li>
+    </ul>
+    <h3>Цель обработки</h3>
+    <p>Обратная связь со&nbsp;мной по&nbsp;поступившей заявке, консультация по&nbsp;наличию свободной смены, подбор спецтехники, расчёт условий аренды или подрядных работ и&nbsp;подготовка договора.</p>
+    <h3>Перечень действий, способы обработки и&nbsp;российские обработчики</h3>
+    <p>Сбор, запись, систематизация, накопление, хранение на&nbsp;территории Российской Федерации, уточнение (обновление, изменение), использование, передача (предоставление, доступ) российским провайдерам, указанным ниже, блокирование, удаление и&nbsp;уничтожение с&nbsp;использованием средств автоматизации и&nbsp;без их&nbsp;использования.</p>
+    <p>Для&nbsp;размещения сайта, защищённого хранения журнала заявок и&nbsp;доставки уведомлений на&nbsp;почту оператора обработка может поручаться российским провайдерам: хостинг-провайдеру <strong>ООО&nbsp;«Спринтхост.ру»</strong> (ИНН&nbsp;7842349892, ЦОД на&nbsp;территории РФ) и&nbsp;почтовому сервису Mail.ru — <strong>ООО&nbsp;«ВК»</strong> (ИНН&nbsp;7743001840, РФ, электронный ящик <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a>). Трансграничная передача персональных данных не&nbsp;осуществляется.</p>
+    <h3>Срок действия и&nbsp;порядок отзыва</h3>
+    <p>Настоящее согласие действует в&nbsp;течение <strong>1&nbsp;(одного) года</strong> с&nbsp;даты его предоставления (а&nbsp;при заключении договора — в&nbsp;течение срока действия договора и&nbsp;сроков хранения первичных учётных документов, установленных законодательством РФ) либо до&nbsp;момента его отзыва субъектом персональных данных.</p>
+    <p>Согласие может быть отозвано в&nbsp;любой момент путём направления письменного уведомления в&nbsp;свободной форме на&nbsp;электронную почту <a href="mailto:nordtransstroy@mail.ru">nordtransstroy@mail.ru</a> либо по&nbsp;юридическому адресу оператора. При&nbsp;получении отзыва оператор прекращает обработку и&nbsp;уничтожает персональные данные в&nbsp;срок, не&nbsp;превышающий <strong>30&nbsp;календарных дней</strong> (ч.&nbsp;5 ст.&nbsp;21 152&#8209;ФЗ).</p>
+    <p>В&nbsp;этом превью-макете данные не&nbsp;передаются.</p>
   </div>
 </dialog>
 <dialog class="lightbox" id="photo" aria-labelledby="photo-title">
