@@ -80,8 +80,8 @@ a.phone:hover,.line-link:hover{color:var(--rust)}
 
 /* Диагональ повторяет наклон выносной опоры. */
 .hero{position:relative;isolation:isolate;color:#fff;background:var(--coal)}
-.stage{position:absolute;inset:0 0 0 39%;z-index:-3;background:#96abbd url(img/juicy/hero-zoomlion-55t.jpg) 70% center/cover no-repeat}
-.stage video{width:100%;height:100%;object-fit:cover;object-position:70% center}
+.stage{position:absolute;inset:0 0 0 34%;z-index:-3;background:#96abbd url(img/juicy/hero-bridge-river.jpg) 68% center/cover no-repeat}
+.stage img,.stage video{width:100%;height:100%;object-fit:cover;object-position:68% center}
 .hero::before,.hero::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(50% + 6vw);z-index:-2;
   clip-path:polygon(0 0,100% 0,calc(100% - 9vw) 100%,0 100%);background:var(--signal)}
 .hero::after{z-index:-1;width:calc(50% + 6vw - 9px);
@@ -323,7 +323,7 @@ dialog::backdrop{background:#0b0f14b8}
 @media(min-width:1700px){
   .hero::after{width:calc(50% + 84px)}
   .hero::before{width:calc(50% + 94px)}
-  .stage{left:40%;max-width:1110px}
+  .stage{left:36%;max-width:1180px}
   .hero{max-width:1850px;margin:auto}
 }
 @media(max-width:1220px){
@@ -345,8 +345,8 @@ dialog::backdrop{background:#0b0f14b8}
   .bar{min-height:72px}
   .hero::before{width:57%}
   .hero::after{width:calc(57% - 6px)}
-  .stage{left:41%}
-  .stage video{object-position:66% center}
+  .stage{left:36%}
+  .stage img,.stage video{object-position:68% center}
   .hero-body{min-height:0;padding-block:34px}
   .place{font-size:11px}
   h1{font-size:4.7vw;margin:17px 0 12px}
@@ -427,8 +427,8 @@ dialog::backdrop{background:#0b0f14b8}
   .figures div+div{padding-left:3.4vw}
   .figures b{font-size:clamp(21px,6.35vw,31px)}
   .figures span{font-size:clamp(11px,3vw,13px);margin-top:3px}
-  .stage{position:relative;inset:auto;order:2;height:min(54vw,295px);border-top:4px solid var(--signal)}
-  .stage video{object-position:center}
+  .stage{position:relative;inset:auto;order:2;height:min(56vw,310px);border-top:4px solid var(--signal)}
+  .stage img,.stage video{object-position:center center}
   .pause{right:var(--pad);bottom:12px}
   .dock{display:grid;position:fixed;inset:auto 0 0;z-index:3;grid-template-columns:.87fr 1.13fr;gap:8px;
     background:white;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #12191f12}
@@ -648,9 +648,7 @@ dialog::backdrop{background:#0b0f14b8}
 <main>
 <section class="hero" aria-labelledby="headline">
   <div class="stage">
-    <video id="hero-video" muted loop playsinline preload="none" poster="img/juicy/hero-zoomlion-55t.jpg" aria-label="Автокран Zoomlion QY55V (55 т) подаёт блок оборудования на строящуюся высотку. Рядом работает прораб с рацией.">
-      <source src="video/hero-zoomlion-55t.mp4" type="video/mp4">
-    </video>
+    <img src="img/juicy/hero-bridge-river.jpg" alt="Автокран Zoomlion QY55V (55 т) работает на строительстве моста через реку в Республике Коми" width="1600" height="900" fetchpriority="high" decoding="async">
   </div>
   <div class="wrap hero-body">
     <p class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Сыктывкар и&nbsp;Республика Коми</p>
@@ -666,9 +664,6 @@ dialog::backdrop{background:#0b0f14b8}
       <a href="#fleet" class="btn ghost">Выбрать технику <svg><use href="#down"/></svg></a>
     </div>
   </div>
-  <button id="video-toggle" class="pause still" aria-label="Воспроизвести видео" aria-controls="hero-video">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="play" d="M6 3v18l15-9z"/></svg>
-  </button>
 </section>
 <div class="board">
  <div class="wrap">
@@ -1074,7 +1069,7 @@ dialog::backdrop{background:#0b0f14b8}
   </div>
   <div class="inside">
     <div class="selection" hidden>
-      <img src="img/juicy/hero-zoomlion-55t.jpg" alt="">
+      <img src="img/juicy/hero-bridge-river.jpg" alt="">
       <b></b>
       <button type="button" aria-controls="dr-need-group">Изменить</button>
     </div>
@@ -1164,28 +1159,30 @@ dialog::backdrop{background:#0b0f14b8}
 (() => {
   const video = document.querySelector('#hero-video');
   const toggle = document.querySelector('#video-toggle');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  function updatePlayback() {
-    toggle.classList.toggle('still', video.paused);
-    toggle.title = video.paused ? 'Воспроизвести видео' : 'Поставить видео на паузу';
-    toggle.setAttribute('aria-label', toggle.title);
-  }
-  async function play() {
-    try {
-      video.muted = true;
-      await video.play();
-    } catch (error) {
-      // Если браузер запретил автозапуск, оставляем ручной запуск поверх постера.
-      if (error.name === 'NotSupportedError') toggle.hidden = true;
+  if (video && toggle) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    function updatePlayback() {
+      toggle.classList.toggle('still', video.paused);
+      toggle.title = video.paused ? 'Воспроизвести видео' : 'Поставить видео на паузу';
+      toggle.setAttribute('aria-label', toggle.title);
     }
-    updatePlayback();
+    async function play() {
+      try {
+        video.muted = true;
+        await video.play();
+      } catch (error) {
+        if (error.name === 'NotSupportedError') toggle.hidden = true;
+      }
+      updatePlayback();
+    }
+    video.addEventListener('play', updatePlayback);
+    video.addEventListener('pause', updatePlayback);
+    const srcEl = video.querySelector('source');
+    if (srcEl) srcEl.addEventListener('error', () => { toggle.hidden = true; });
+    toggle.addEventListener('click', () => video.paused ? play() : video.pause());
+    motion.addEventListener('change', () => { if (motion.matches) video.pause(); });
+    if (!motion.matches) play();
   }
-  video.addEventListener('play', updatePlayback);
-  video.addEventListener('pause', updatePlayback);
-  video.querySelector('source').addEventListener('error', () => { toggle.hidden = true; });
-  toggle.addEventListener('click', () => video.paused ? play() : video.pause());
-  motion.addEventListener('change', () => { if (motion.matches) video.pause(); });
-  if (!motion.matches) play();
 
   const filters = document.querySelectorAll('[data-filter]');
   const machines = document.querySelectorAll('.machine');
