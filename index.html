@@ -80,8 +80,8 @@ a.phone:hover,.line-link:hover{color:var(--rust)}
 
 /* Диагональ повторяет наклон выносной опоры. */
 .hero{position:relative;isolation:isolate;color:#fff;background:var(--coal)}
-.stage{position:absolute;inset:0 0 0 34%;z-index:-3;background:#96abbd url(img/juicy/hero-bridge-river.jpg) 68% center/cover no-repeat}
-.stage img,.stage video{width:100%;height:100%;object-fit:cover;object-position:68% center}
+.stage{position:absolute;inset:0 0 0 34%;z-index:-3;background:#96abbd url(img/juicy/hero-bridge-original.jpg) 68% 65%/cover no-repeat}
+.stage img,.stage video{width:100%;height:100%;object-fit:cover;object-position:68% 65%}
 .hero::before,.hero::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(50% + 6vw);z-index:-2;
   clip-path:polygon(0 0,100% 0,calc(100% - 9vw) 100%,0 100%);background:var(--signal)}
 .hero::after{z-index:-1;width:calc(50% + 6vw - 9px);
@@ -346,7 +346,7 @@ dialog::backdrop{background:#0b0f14b8}
   .hero::before{width:57%}
   .hero::after{width:calc(57% - 6px)}
   .stage{left:36%}
-  .stage img,.stage video{object-position:68% center}
+  .stage img,.stage video{object-position:68% 65%}
   .hero-body{min-height:0;padding-block:34px}
   .place{font-size:11px}
   h1{font-size:4.7vw;margin:17px 0 12px}
@@ -648,7 +648,7 @@ dialog::backdrop{background:#0b0f14b8}
 <main>
 <section class="hero" aria-labelledby="headline">
   <div class="stage">
-    <img src="img/juicy/hero-bridge-river.jpg" alt="Автокран Zoomlion QY55V (55 т) работает на строительстве моста через реку в Республике Коми" width="1600" height="900" fetchpriority="high" decoding="async">
+    <img src="img/juicy/hero-bridge-original.jpg" alt="Автокран Zoomlion QY55V (55 т) работает на строительстве моста через реку в Республике Коми" width="1600" height="900" fetchpriority="high" decoding="async">
   </div>
   <div class="wrap hero-body">
     <p class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Сыктывкар и&nbsp;Республика Коми</p>
@@ -1069,7 +1069,7 @@ dialog::backdrop{background:#0b0f14b8}
   </div>
   <div class="inside">
     <div class="selection" hidden>
-      <img src="img/juicy/hero-bridge-river.jpg" alt="">
+      <img src="img/juicy/hero-bridge-original.jpg" alt="">
       <b></b>
       <button type="button" aria-controls="dr-need-group">Изменить</button>
     </div>
